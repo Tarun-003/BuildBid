@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## BuildBid architecture
+- All app data lives in React context (src/lib/store.tsx); no backend until the user asks — user constraint.
+- Access rules (ID/code generation, activation, client login) are pure functions in src/lib/clients.ts with tests in src/test/clients.test.ts — keeps rules testable and portable to a backend later.
