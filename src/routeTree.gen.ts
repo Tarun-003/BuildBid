@@ -16,7 +16,10 @@ import { Route as BuilderIndexRouteImport } from './routes/builder.index'
 import { Route as BuilderAuctionsRouteImport } from './routes/builder.auctions'
 import { Route as BuilderClientsRouteImport } from './routes/builder.clients'
 import { Route as BuilderPaymentsRouteImport } from './routes/builder.payments'
-import { Route as BuilderProjectsRouteImport } from './routes/builder.projects'
+import { Route as ClientIndexRouteImport } from './routes/client.index'
+import { Route as ClientProjectRouteImport } from './routes/client.project'
+import { Route as BuilderProjectsIndexRouteImport } from './routes/builder.projects.index'
+import { Route as BuilderProjectsProjectIdRouteImport } from './routes/builder.projects.$projectId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,41 +56,65 @@ const BuilderPaymentsRoute = BuilderPaymentsRouteImport.update({
   path: '/payments',
   getParentRoute: () => BuilderRoute,
 } as any)
-const BuilderProjectsRoute = BuilderProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
+const ClientIndexRoute = ClientIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientProjectRoute = ClientProjectRouteImport.update({
+  id: '/project',
+  path: '/project',
+  getParentRoute: () => ClientRoute,
+} as any)
+const BuilderProjectsIndexRoute = BuilderProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
   getParentRoute: () => BuilderRoute,
 } as any)
+const BuilderProjectsProjectIdRoute =
+  BuilderProjectsProjectIdRouteImport.update({
+    id: '/projects/$projectId',
+    path: '/projects/$projectId',
+    getParentRoute: () => BuilderRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/builder': typeof BuilderRouteWithChildren
-  '/client': typeof ClientRoute
+  '/client': typeof ClientRouteWithChildren
   '/builder/auctions': typeof BuilderAuctionsRoute
   '/builder/clients': typeof BuilderClientsRoute
   '/builder/payments': typeof BuilderPaymentsRoute
-  '/builder/projects': typeof BuilderProjectsRoute
+  '/client/project': typeof ClientProjectRoute
   '/builder/': typeof BuilderIndexRoute
+  '/client/': typeof ClientIndexRoute
+  '/builder/projects/$projectId': typeof BuilderProjectsProjectIdRoute
+  '/builder/projects/': typeof BuilderProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/client': typeof ClientRoute
   '/builder/auctions': typeof BuilderAuctionsRoute
   '/builder/clients': typeof BuilderClientsRoute
   '/builder/payments': typeof BuilderPaymentsRoute
-  '/builder/projects': typeof BuilderProjectsRoute
+  '/client/project': typeof ClientProjectRoute
   '/builder': typeof BuilderIndexRoute
+  '/client': typeof ClientIndexRoute
+  '/builder/projects/$projectId': typeof BuilderProjectsProjectIdRoute
+  '/builder/projects': typeof BuilderProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/builder': typeof BuilderRouteWithChildren
-  '/client': typeof ClientRoute
+  '/client': typeof ClientRouteWithChildren
   '/builder/auctions': typeof BuilderAuctionsRoute
   '/builder/clients': typeof BuilderClientsRoute
   '/builder/payments': typeof BuilderPaymentsRoute
-  '/builder/projects': typeof BuilderProjectsRoute
+  '/client/project': typeof ClientProjectRoute
   '/builder/': typeof BuilderIndexRoute
+  '/client/': typeof ClientIndexRoute
+  '/builder/projects/$projectId': typeof BuilderProjectsProjectIdRoute
+  '/builder/projects/': typeof BuilderProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,17 +125,22 @@ export interface FileRouteTypes {
     | '/builder/auctions'
     | '/builder/clients'
     | '/builder/payments'
-    | '/builder/projects'
+    | '/client/project'
     | '/builder/'
+    | '/client/'
+    | '/builder/projects/$projectId'
+    | '/builder/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/client'
     | '/builder/auctions'
     | '/builder/clients'
     | '/builder/payments'
-    | '/builder/projects'
+    | '/client/project'
     | '/builder'
+    | '/client'
+    | '/builder/projects/$projectId'
+    | '/builder/projects'
   id:
     | '__root__'
     | '/'
@@ -117,14 +149,17 @@ export interface FileRouteTypes {
     | '/builder/auctions'
     | '/builder/clients'
     | '/builder/payments'
-    | '/builder/projects'
+    | '/client/project'
     | '/builder/'
+    | '/client/'
+    | '/builder/projects/$projectId'
+    | '/builder/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BuilderRoute: typeof BuilderRouteWithChildren
-  ClientRoute: typeof ClientRoute
+  ClientRoute: typeof ClientRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -178,11 +213,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuilderPaymentsRouteImport
       parentRoute: typeof BuilderRoute
     }
-    '/builder/projects': {
-      id: '/builder/projects'
+    '/client/': {
+      id: '/client/'
+      path: '/'
+      fullPath: '/client/'
+      preLoaderRoute: typeof ClientIndexRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/project': {
+      id: '/client/project'
+      path: '/project'
+      fullPath: '/client/project'
+      preLoaderRoute: typeof ClientProjectRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/builder/projects/': {
+      id: '/builder/projects/'
       path: '/projects'
-      fullPath: '/builder/projects'
-      preLoaderRoute: typeof BuilderProjectsRouteImport
+      fullPath: '/builder/projects/'
+      preLoaderRoute: typeof BuilderProjectsIndexRouteImport
+      parentRoute: typeof BuilderRoute
+    }
+    '/builder/projects/$projectId': {
+      id: '/builder/projects/$projectId'
+      path: '/projects/$projectId'
+      fullPath: '/builder/projects/$projectId'
+      preLoaderRoute: typeof BuilderProjectsProjectIdRouteImport
       parentRoute: typeof BuilderRoute
     }
   }
@@ -192,25 +248,40 @@ interface BuilderRouteChildren {
   BuilderAuctionsRoute: typeof BuilderAuctionsRoute
   BuilderClientsRoute: typeof BuilderClientsRoute
   BuilderPaymentsRoute: typeof BuilderPaymentsRoute
-  BuilderProjectsRoute: typeof BuilderProjectsRoute
   BuilderIndexRoute: typeof BuilderIndexRoute
+  BuilderProjectsProjectIdRoute: typeof BuilderProjectsProjectIdRoute
+  BuilderProjectsIndexRoute: typeof BuilderProjectsIndexRoute
 }
 
 const BuilderRouteChildren: BuilderRouteChildren = {
   BuilderAuctionsRoute: BuilderAuctionsRoute,
   BuilderClientsRoute: BuilderClientsRoute,
   BuilderPaymentsRoute: BuilderPaymentsRoute,
-  BuilderProjectsRoute: BuilderProjectsRoute,
   BuilderIndexRoute: BuilderIndexRoute,
+  BuilderProjectsProjectIdRoute: BuilderProjectsProjectIdRoute,
+  BuilderProjectsIndexRoute: BuilderProjectsIndexRoute,
 }
 
 const BuilderRouteWithChildren =
   BuilderRoute._addFileChildren(BuilderRouteChildren)
 
+interface ClientRouteChildren {
+  ClientProjectRoute: typeof ClientProjectRoute
+  ClientIndexRoute: typeof ClientIndexRoute
+}
+
+const ClientRouteChildren: ClientRouteChildren = {
+  ClientProjectRoute: ClientProjectRoute,
+  ClientIndexRoute: ClientIndexRoute,
+}
+
+const ClientRouteWithChildren =
+  ClientRoute._addFileChildren(ClientRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BuilderRoute: BuilderRouteWithChildren,
-  ClientRoute: ClientRoute,
+  ClientRoute: ClientRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

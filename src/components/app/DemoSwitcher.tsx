@@ -4,9 +4,9 @@ import { useStore } from "@/lib/store";
 import { DEMO_BUILDER } from "@/lib/clients";
 
 export function DemoSwitcher() {
-  const { session, setSession, clients } = useStore();
+  const { session, setSession, clients, projects } = useStore();
   const navigate = useNavigate();
-  const active = clients.find((c) => c.status === "Active");
+  const active = clients.find((c) => c.status === "Active" && projects.some((p) => p.clientId === c.clientId)) ?? clients.find((c) => c.status === "Active");
   const btn = (on: boolean) =>
     `rounded-md px-3 py-1 text-xs font-medium transition-colors ${on ? "bg-background text-foreground shadow-xs" : "text-primary-foreground/70 hover:text-primary-foreground"}`;
   return (

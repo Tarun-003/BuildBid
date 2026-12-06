@@ -46,6 +46,7 @@ export function loginClient(clients: Client[], clientId: string, password: strin
 
 export const SEED_CLIENTS: Client[] = [
   { clientId: "CLT-2026-8492", name: "Ananya Mehta", phone: "+91 98201 44120", email: "ananya.mehta@example.com", type: "Custom Build Client", status: "Pending Activation", activationCode: "482913", password: null, emdVerified: false, createdAt: "2026-11-28" },
+  { clientId: "CLT-2026-5621", name: "Priya Nair", phone: "+91 98450 77310", email: "priya.nair@example.com", type: "Custom Build Client", status: "Active", activationCode: "730561", password: "demo1234", emdVerified: false, createdAt: "2026-07-20" },
   { clientId: "CLT-2026-3107", name: "Rohan Kapoor", phone: "+91 99870 21533", email: "rohan.kapoor@example.com", type: "Auction Bidder", status: "Active", activationCode: "915204", password: "demo1234", emdVerified: true, createdAt: "2026-11-12" },
 ];
 

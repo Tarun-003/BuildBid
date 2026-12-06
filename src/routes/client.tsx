@@ -1,8 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Gavel, HardHat, ShieldCheck, Timer } from "lucide-react";
+import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
 import { Logo } from "@/components/app/Logo";
 import { NotSignedIn } from "@/components/app/NotSignedIn";
-import { StatusBadge } from "@/components/app/StatusBadge";
 import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/client")({
@@ -22,29 +20,14 @@ function ClientPortal() {
           <span className="min-w-0 truncate text-right text-sm"><b>{me.name}</b> <span className="font-mono text-muted-foreground">{me.clientId}</span></span>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl space-y-6 p-4 md:p-8">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Hello, {me.name.split(" ")[0]}</h1>
-          <p className="text-sm text-muted-foreground">{me.type}</p>
+      <nav className="border-b bg-background">
+        <div className="mx-auto flex max-w-5xl gap-1 px-4">
+          {[{ to: "/client", label: "Dashboard", exact: true }, { to: "/client/project", label: "My Construction Project", exact: false }].map((n) => (
+            <Link key={n.to} to={n.to} activeOptions={{ exact: n.exact }} className="border-b-2 border-transparent px-3 py-2.5 text-sm text-muted-foreground data-[status=active]:border-primary data-[status=active]:font-medium data-[status=active]:text-foreground">{n.label}</Link>
+          ))}
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border bg-card p-5">
-            <ShieldCheck className="size-5 text-success" />
-            <p className="mt-3 text-sm text-muted-foreground">EMD Bid Verification</p>
-            <div className="mt-2">{me.emdVerified ? <StatusBadge tone="success">Verified — you can bid</StatusBadge> : <StatusBadge tone="warning">Awaiting verification</StatusBadge>}</div>
-          </div>
-          <div className="rounded-xl border bg-card p-5">
-            <HardHat className="size-5 text-primary" />
-            <p className="mt-3 font-medium">My Build</p>
-            <p className="text-sm text-muted-foreground">Project tracking coming soon.</p>
-          </div>
-          <div className="rounded-xl border bg-card p-5">
-            <Gavel className="size-5 text-primary" />
-            <p className="mt-3 font-medium">Live Auctions</p>
-            <p className="flex items-center gap-1 text-sm text-warning-foreground"><Timer className="size-3.5 text-warning" /> Coming soon</p>
-          </div>
-        </div>
-      </main>
+      </nav>
+      <main className="mx-auto max-w-5xl p-4 md:p-8"><Outlet /></main>
     </div>
   );
 }

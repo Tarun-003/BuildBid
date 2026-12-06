@@ -10,7 +10,7 @@ export const Route = createFileRoute("/builder")({ component: BuilderLayout });
 const NAV = [
   { to: "/builder", label: "Overview", icon: LayoutDashboard, exact: true },
   { to: "/builder/clients", label: "Clients & Access", icon: Users },
-  { to: "/builder/projects", label: "Projects", icon: HardHat, soon: true },
+  { to: "/builder/projects", label: "Projects", icon: HardHat },
   { to: "/builder/auctions", label: "Auctions", icon: Gavel, soon: true },
   { to: "/builder/payments", label: "Payments", icon: Wallet, soon: true },
 ] as const;
