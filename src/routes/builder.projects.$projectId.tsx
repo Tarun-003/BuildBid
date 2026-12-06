@@ -1,10 +1,11 @@
-import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, BadgeCheck, Gavel } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/app/StatusBadge";
 import { ProjectWorkspace } from "@/components/construction/ProjectWorkspace";
 import { PassportDialog } from "@/components/construction/PassportDialog";
+import { LaunchAuctionDialog } from "@/components/auction/LaunchAuctionDialog";
 import { useStore } from "@/lib/store";
 import { SEED_PROJECTS, canRelease } from "@/lib/construction";
 
@@ -22,15 +23,15 @@ export const Route = createFileRoute("/builder/projects/$projectId")({
 
 function ProjectPage() {
   const { projectId } = Route.useParams();
-  const { projects, updateProject, clients } = useStore();
+  const { projects, updateProject, clients, addAuction, auctions } = useStore();
+  const navigate = useNavigate();
   const [passport, setPassport] = useState(false);
+  const [launch, setLaunch] = useState(false);
   const p = projects.find((x) => x.id === projectId);
   if (!p) return null;
   const owner = clients.find((c) => c.clientId === p.clientId);
-  const release = () => {
-    updateProject(p.id, (x) => ({ ...x, status: "Released for Bid", passportId: `CP-${x.id.toUpperCase()}-${new Date().getFullYear()}` }));
-    setPassport(true);
-  };
+  const auction = auctions.find((x) => x.projectId === p.id);
+  const release = () => setLaunch(true);
   return (
     <div className="space-y-6">
       <Link to="/builder/projects" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" />All projects</Link>
@@ -50,11 +51,20 @@ function ProjectPage() {
       {p.status === "Released for Bid" && (
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border bg-card p-4">
           <p className="flex items-center gap-2 text-sm"><BadgeCheck className="size-4 text-success" />Released for bid · Passport <span className="font-mono">{p.passportId}</span></p>
-          <Button variant="outline" size="sm" onClick={() => setPassport(true)}>View passport</Button>
+          <span className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={() => setPassport(true)}>View passport</Button>
+            {auction && <Button size="sm" asChild><Link to="/builder/auctions/$auctionId" params={{ auctionId: auction.id }}>Auction dashboard</Link></Button>}
+          </span>
         </div>
       )}
       <ProjectWorkspace p={p} mode="builder" update={(fn) => updateProject(p.id, fn)} />
       <PassportDialog p={p} open={passport} onOpenChange={setPassport} />
+      <LaunchAuctionDialog p={p} open={launch} onOpenChange={setLaunch} onLaunch={(a) => {
+        updateProject(p.id, (x) => ({ ...x, status: "Released for Bid", passportId: `CP-${x.id.toUpperCase()}-${new Date().getFullYear()}` }));
+        addAuction(a);
+        setLaunch(false);
+        void navigate({ to: "/builder/auctions/$auctionId", params: { auctionId: a.id } });
+      }} />
     </div>
   );
 }

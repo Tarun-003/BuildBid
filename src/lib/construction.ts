@@ -30,6 +30,7 @@ export interface Project {
   status: "Under Construction" | "Completed" | "Released for Bid"; passportId: string | null;
   phases: Phase[]; logs: SiteLog[]; changeOrders: ChangeOrder[];
   selections: Record<string, string>; snags: Snag[];
+  image?: string;
 }
 
 export interface FinishOption { id: string; name: string; detail: string; price: number; swatch: string }
@@ -130,7 +131,7 @@ export const SEED_PROJECTS: Project[] = [
   },
   {
     id: "horizon-08", name: "Horizon Heights - Villa 08", kind: "spec", clientId: null,
-    location: "Sarjapur Road, Bengaluru", baseBudget: 12400000, plannedHandover: "2026-11-30", status: "Completed", passportId: null,
+    location: "Sarjapur Road, Bengaluru", image: "/site/horizon.jpg", baseBudget: 12400000, plannedHandover: "2026-11-30", status: "Completed", passportId: null,
     phases: phases([
       ["2025-12-01", "2025-12-20", "2025-12-01", "2025-12-19", 100],
       ["2025-12-21", "2026-02-10", "2025-12-20", "2026-02-12", 100],
@@ -149,3 +150,16 @@ export const SEED_PROJECTS: Project[] = [
     ],
   },
 ];
+
+const horizon = SEED_PROJECTS[1];
+if (horizon) {
+  SEED_PROJECTS.push({
+    ...horizon, id: "skyline-03", name: "Skyline Residency - Villa 03", location: "Hennur Road, Bengaluru", image: "/site/skyline.jpg",
+    baseBudget: 11800000, status: "Released for Bid", passportId: "CP-SKYLINE-03-2026",
+    logs: [
+      { id: "k3", date: "2026-11-20", weather: "Sunny", notes: "Handover-ready. Final finishes and landscaping complete.", photos: ["/site/skyline.jpg"], author: "Project Manager – Meera" },
+      { id: "k2", date: "2026-03-10", weather: "Cloudy", notes: "Ground-floor columns cast with M30 concrete; cube tests passed.", photos: ["/site/structure.jpg"], author: "Site Engineer – Karthik" },
+      { id: "k1", date: "2026-01-15", weather: "Sunny", notes: "Footings poured and cured; plinth beam waterproofed.", photos: ["/site/foundation.jpg", "/site/excavation.jpg"], author: "Site Engineer – Karthik" },
+    ],
+  });
+}

@@ -26,7 +26,7 @@ export function PassportDialog({ p, open, onOpenChange }: { p: Project; open: bo
           <p className="font-medium">Finishes</p>
           {FINISH_CATALOG.map((c) => <p key={c.id} className="flex justify-between text-muted-foreground"><span>{c.name}</span><span>{c.options.find((o) => o.id === p.selections[c.id])?.name ?? "—"}</span></p>)}
         </div>
-        <p className="flex items-center gap-2 rounded-md bg-success/10 p-3 text-sm text-success"><Gavel className="size-4" />Released for bid. Auction setup arrives with the Auctions module.</p>
+        <p className="flex items-center gap-2 rounded-md bg-success/10 p-3 text-sm text-success"><Gavel className="size-4" />Released for bid to EMD-verified clients.</p>
         <Button onClick={() => onOpenChange(false)}>Close</Button>
       </DialogContent>
     </Dialog>

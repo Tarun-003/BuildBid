@@ -21,8 +21,8 @@ function ClientPortal() {
         </div>
       </header>
       <nav className="border-b bg-background">
-        <div className="mx-auto flex max-w-5xl gap-1 px-4">
-          {[{ to: "/client", label: "Dashboard", exact: true }, { to: "/client/project", label: "My Construction Project", exact: false }].map((n) => (
+        <div className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 whitespace-nowrap">
+          {[{ to: "/client", label: "Dashboard", exact: true }, { to: "/client/project", label: "My Construction Project", exact: false }, { to: "/client/auctions", label: "Homes Open for Bidding", exact: false }].map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.exact }} className="border-b-2 border-transparent px-3 py-2.5 text-sm text-muted-foreground data-[status=active]:border-primary data-[status=active]:font-medium data-[status=active]:text-foreground">{n.label}</Link>
           ))}
         </div>
