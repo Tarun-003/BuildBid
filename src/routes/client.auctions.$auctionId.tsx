@@ -31,8 +31,8 @@ function AuctionRoom() {
         <p className="flex items-center gap-1 text-sm text-muted-foreground"><MapPin className="size-3.5" />{a.location}</p>
       </div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0 space-y-4">
-          <img src={a.image} alt={a.title} className="aspect-[16/9] w-full rounded-xl border object-cover" />
+        <div className="order-2 min-w-0 space-y-4 lg:order-1">
+          <img src={a.image} alt={a.title} width={1536} height={1024} fetchPriority="high" className="aspect-[16/9] w-full rounded-xl border object-cover" />
           <Tabs defaultValue="passport">
             <TabsList><TabsTrigger value="passport">Construction Passport</TabsTrigger><TabsTrigger value="history">Bid History</TabsTrigger></TabsList>
             <TabsContent value="passport" className="mt-4"><PassportView specs={a.specs} project={project} /></TabsContent>
@@ -49,7 +49,7 @@ function AuctionRoom() {
             </TabsContent>
           </Tabs>
         </div>
-        <div className="space-y-4 lg:sticky lg:top-4 lg:self-start">
+        <div className="order-1 space-y-4 lg:order-2 lg:sticky lg:top-4 lg:self-start">
           <BidPanel a={a} me={me} now={now} names={bidderNames} update={(next) => updateAuction(a.id, () => next)} />
           {a.winner?.clientId === me.clientId && <InvoiceCard a={a} now={now} />}
         </div>

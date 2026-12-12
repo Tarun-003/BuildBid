@@ -46,6 +46,7 @@ export function PassportView({ specs, project }: { specs: BuildSpecs; project: P
       )}
       <section className="rounded-xl border bg-card p-4">
         <h3 className="mb-3 flex items-center gap-1.5 font-semibold"><FileCheck2 className="size-4" />RERA & Occupancy documents</h3>
+        <p className="mb-3 text-xs text-muted-foreground">Demo document references only. Real documents and certification must be supplied before a live sale.</p>
         <ul className="grid gap-2 text-sm sm:grid-cols-2">{specs.documents.map((d) => <li key={d.name} className="rounded-md border p-3"><p className="font-medium">{d.name}</p><p className="font-mono text-xs text-muted-foreground">{d.ref}</p></li>)}</ul>
       </section>
     </div>

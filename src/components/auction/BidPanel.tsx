@@ -23,12 +23,12 @@ export function BidPanel({ a, me, now, update, names }: { a: Auction; me: Client
   const base = lead ? lead.amount : a.basePrice - a.increment;
 
   const apply = (r: BidResult, ok: string) => {
-    if (!r.ok) return toast.error(r.error);
+    if (!r.ok) { toast.error(r.error); return; }
     update(r.auction);
     const top = highestBid(r.auction);
     if (sealed || top?.clientId === me.clientId) toast.success(ok);
     else toast.warning("Outbid by an auto-bid", { description: `New highest bid ${formatINR(top?.amount ?? 0)}` });
-    if (r.auction.endsAt > a.endsAt && !sealed) toast.info("Anti-sniping: 3 minutes added");
+    if (r.auction.endsAt > a.endsAt) toast.info("Anti-sniping: 3 minutes added");
   };
   const bid = (amount: number) => now !== null && apply(placeBid(a, bidder, amount, now, names), sealed ? "Tender submitted" : "Bid placed");
 
@@ -77,7 +77,7 @@ export function BidPanel({ a, me, now, update, names }: { a: Auction; me: Client
           <div className="space-y-1.5">
             <Label htmlFor="custom">{sealed ? "Your tender amount (₹)" : "Custom bid (₹)"}</Label>
             <div className="flex gap-2">
-              <Input id="custom" type="number" value={custom} onChange={(e) => setCustom(e.target.value)} placeholder={String(sealed ? a.basePrice : minNextBid(a))} />
+              <Input className="min-w-0" id="custom" type="number" value={custom} onChange={(e) => setCustom(e.target.value)} placeholder={String(sealed ? a.basePrice : minNextBid(a))} />
               <Button disabled={!live || !custom} onClick={() => { bid(Number(custom)); setCustom(""); }}>{sealed ? "Submit" : "Bid"}</Button>
             </div>
           </div>
@@ -85,7 +85,7 @@ export function BidPanel({ a, me, now, update, names }: { a: Auction; me: Client
             <div className="space-y-1.5 border-t pt-4">
               <Label htmlFor="max">Max Auto-Bid (optional)</Label>
               <div className="flex gap-2">
-                <Input id="max" type="number" value={max} onChange={(e) => setMax(e.target.value)} placeholder="e.g. 14500000" />
+                <Input className="min-w-0" id="max" type="number" value={max} onChange={(e) => setMax(e.target.value)} placeholder="e.g. 14500000" />
                 <Button variant="secondary" disabled={!live || !max} onClick={() => now !== null && apply(setAutoBid(a, bidder, Number(max), now, names), "Auto-bid set")}>Set</Button>
               </div>
               {a.autoBids[me.clientId] && <p className="text-xs text-muted-foreground">We'll bid for you up to {formatINR(a.autoBids[me.clientId] ?? 0)}.</p>}

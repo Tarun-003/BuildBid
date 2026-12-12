@@ -14,7 +14,7 @@ export function InvoiceCard({ a, now }: { a: Auction; now: number | null }) {
         <div><dt className="text-muted-foreground">Winning bid</dt><dd>{formatINR(a.winner.amount)}</dd></div>
         <div><dt className="text-muted-foreground">Booking token ({TOKEN_RATE * 100}%)</dt><dd className="text-lg font-semibold">{formatINR(a.invoice.amount)}</dd></div>
       </dl>
-      <p className="mt-3 rounded-md bg-warning/10 p-2 text-xs">Payable within 48 hours{left !== null && left > 0 ? ` · ${formatCountdown(left)} left` : ""}. Home is Reserved until then.</p>
+      <p className="mt-3 rounded-md bg-warning/10 p-2 text-xs">Due {new Date(a.invoice.dueAt).toLocaleString("en-IN")} · Payable within 48 hours{left !== null && left > 0 ? ` · ${formatCountdown(left)} left` : ""}. Home is Reserved. This demo invoice does not collect payment.</p>
     </div>
   );
 }

@@ -9,9 +9,9 @@ export function DemoSwitcher() {
   const active = clients.find((c) => c.status === "Active" && projects.some((p) => p.clientId === c.clientId)) ?? clients.find((c) => c.status === "Active");
   const bidder = clients.find((c) => c.status === "Active" && c.emdVerified);
   const btn = (on: boolean) =>
-    `rounded-md px-3 py-1 text-xs font-medium transition-colors ${on ? "bg-background text-foreground shadow-xs" : "text-primary-foreground/70 hover:text-primary-foreground"}`;
+    `rounded-md px-2 sm:px-3 py-1 text-xs font-medium transition-colors ${on ? "bg-background text-foreground shadow-xs" : "text-primary-foreground/70 hover:text-primary-foreground"}`;
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-sidebar-border bg-primary px-4 py-1.5 text-primary-foreground">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sidebar-border bg-primary px-4 py-1.5 text-primary-foreground">
       <span className="flex min-w-0 items-center gap-1.5 text-xs">
         <FlaskConical className="size-3.5 shrink-0 text-warning" />
         <span className="truncate">Quick Demo Switcher</span>

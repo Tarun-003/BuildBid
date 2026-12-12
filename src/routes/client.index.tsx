@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Gavel, HardHat, ShieldCheck, Timer } from "lucide-react";
+import { Gavel, HardHat, ShieldCheck } from "lucide-react";
 import { StatusBadge } from "@/components/app/StatusBadge";
 import { ProgressBar } from "@/components/construction/ProgressBar";
 import { useStore } from "@/lib/store";
@@ -41,7 +41,7 @@ function ClientHome() {
           <div className="rounded-xl border bg-card p-5">
             <Gavel className="size-5 text-primary" />
             <p className="mt-3 font-medium">Live Auctions</p>
-            <p className="flex items-center gap-1 text-sm text-warning-foreground"><Timer className="size-3.5 text-warning" /> Coming soon</p>
+            <Link to="/client/auctions" className="text-sm text-muted-foreground underline">Explore homes open for bidding</Link>
           </div>
         </div>
       </div>

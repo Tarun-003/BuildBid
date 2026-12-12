@@ -34,3 +34,6 @@ use the editor.
 - Access rules (ID/code generation, activation, client login) are pure functions in src/lib/clients.ts with tests in src/test/clients.test.ts — keeps rules testable and portable to a backend later.
 - Construction rules (progress, projected handover = plan + latest finished phase slip + approved change-order days, budget = base + finish add-ons + approved COs, release-for-bid gate) live in src/lib/construction.ts, tested in src/test/construction.test.ts.
 - Builder and Client share the same construction components (src/components/construction) switched by a `mode` prop — one source of truth for both portals.
+- Auction business rules live in src/lib/auction.ts with unit tests; React context keeps auctions local to a demo session, never suitable for real-money multi-user bidding.
+- Sealed tender amounts remain hidden until closure, reserve gates acceptance, and accepting a bid reserves the matching project; this keeps bidder privacy and project status aligned.
+- App property media uses asset JSON pointers, avoiding large media binaries in source control.

@@ -1,3 +1,4 @@
+import horizonImage from "@/assets/horizon.asset.json";
 import { useState, type FormEvent } from "react";
 import { Gavel } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ export function LaunchAuctionDialog({ p, open, onOpenChange, onLaunch }: { p: Pr
     if (reserve < base) return setErr("Reserve price should be at least the starting price.");
     if (mins <= 0) return setErr("Set a countdown longer than zero.");
     onLaunch({
-      id: p.id, projectId: p.id, title: p.name, location: p.location, image: p.image ?? "/site/horizon.jpg",
+      id: p.id, projectId: p.id, title: p.name, location: p.location, image: p.image ?? horizonImage.url,
       mode, basePrice: base, reservePrice: reserve, increment: inc, endsAt: Date.now() + mins * 60000,
       pausedRemaining: null, status: "Live", bids: [], autoBids: {}, winner: null, invoice: null, specs: STANDARD_SPECS, extensions: 0,
     });

@@ -9,7 +9,7 @@ export function AuctionCard({ a, now, to }: { a: Auction; now: number | null; to
   const body = (
     <>
       <div className="relative">
-        <img src={a.image} alt={a.title} className="aspect-[16/10] w-full object-cover" />
+        <img src={a.image} alt={a.title} width={1536} height={1024} className="aspect-[16/10] w-full object-cover" />
         <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-background/95 px-2.5 py-1 text-xs font-medium text-success"><BadgeCheck className="size-3.5" />Verified Construction Passport</span>
         <span className="absolute bottom-3 right-3"><Countdown a={a} now={now} /></span>
       </div>

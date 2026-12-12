@@ -1,3 +1,4 @@
+import skylineImage from "../assets/skyline.asset.json";
 export type AuctionMode = "live" | "sealed";
 export type AuctionStatus = "Live" | "Paused" | "Ended" | "Reserved";
 export interface Bid { clientId: string; name: string; amount: number; at: number; auto?: boolean }
@@ -62,6 +63,7 @@ export function resolveAutoBids(a: Auction, now: number, names: Record<string, s
 export function placeBid(a: Auction, bidder: Bidder & { emdVerified: boolean }, amount: number, now: number, names: Record<string, string> = {}): BidResult {
   if (!bidder.emdVerified) return { ok: false, error: "Your EMD isn't verified yet, so you can't bid." };
   if (effectiveStatus(a, now) !== "Live") return { ok: false, error: "This auction isn't accepting bids right now." };
+  if (!Number.isFinite(amount) || amount <= 0) return { ok: false, error: "Enter a valid bid amount." };
   if (a.mode === "sealed") {
     if (amount < a.basePrice) return { ok: false, error: "Tender must be at least the starting price." };
     const bids = [...a.bids.filter((b) => b.clientId !== bidder.clientId), { ...bidder, amount, at: now }];
@@ -77,6 +79,7 @@ export function placeBid(a: Auction, bidder: Bidder & { emdVerified: boolean }, 
 export function setAutoBid(a: Auction, bidder: Bidder & { emdVerified: boolean }, max: number, now: number, names: Record<string, string> = {}): BidResult {
   if (!bidder.emdVerified) return { ok: false, error: "Your EMD isn't verified yet, so you can't bid." };
   if (effectiveStatus(a, now) !== "Live") return { ok: false, error: "This auction isn't accepting bids right now." };
+  if (!Number.isFinite(max)) return { ok: false, error: "Enter a valid auto-bid limit." };
   if (max < minNextBid(a)) return { ok: false, error: "Max auto-bid must be above the next minimum bid." };
   const withMax = { ...a, autoBids: { ...a.autoBids, [bidder.clientId]: max } };
   return { ok: true, auction: resolveAutoBids(withMax, now, { ...names, [bidder.clientId]: bidder.name }) };
@@ -90,7 +93,7 @@ export const extendAuction = (a: Auction, ms: number, now: number): Auction =>
 
 export function acceptWinningBid(a: Auction, now: number): Auction {
   const w = highestBid(a);
-  if (!w) return a;
+  if (!w || !reserveMet(a) || a.status === "Reserved" || (a.mode === "sealed" && effectiveStatus(a, now) !== "Ended")) return a;
   return {
     ...a, status: "Reserved", winner: w, pausedRemaining: null, endsAt: Math.min(a.endsAt, now),
     invoice: { id: `BTI-${a.id.toUpperCase()}-${String(now).slice(-5)}`, amount: Math.round(w.amount * TOKEN_RATE), issuedAt: now, dueAt: now + TOKEN_HOURS * 3600000 },
@@ -131,7 +134,7 @@ export const STANDARD_SPECS: BuildSpecs = {
 
 export function seedAuctions(now: number): Auction[] {
   return [{
-    id: "skyline-03", projectId: "skyline-03", title: "Skyline Residency - Villa 03", location: "Hennur Road, Bengaluru", image: "/site/skyline.jpg",
+    id: "skyline-03", projectId: "skyline-03", title: "Skyline Residency - Villa 03", location: "Hennur Road, Bengaluru", image: skylineImage.url,
     mode: "live", basePrice: 12500000, reservePrice: 14000000, increment: 100000,
     endsAt: now + 25 * MIN, pausedRemaining: null, status: "Live", extensions: 0,
     bids: [
