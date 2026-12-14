@@ -1,4 +1,3 @@
-import horizonImage from "@/assets/horizon.asset.json";
 import { useState, type FormEvent } from "react";
 import { Gavel } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,24 +5,31 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { STANDARD_SPECS, type Auction, type AuctionMode } from "@/lib/auction";
+import type { AuctionMode } from "@/lib/auction";
 import type { Project } from "@/lib/construction";
 
-export function LaunchAuctionDialog({ p, open, onOpenChange, onLaunch }: { p: Project; open: boolean; onOpenChange: (o: boolean) => void; onLaunch: (a: Auction) => void }) {
+export interface LaunchConfig { mode: AuctionMode; basePrice: number; reservePrice: number; increment: number; durationMs: number }
+
+export function LaunchAuctionDialog({ p, open, onOpenChange, onLaunch }: { p: Project; open: boolean; onOpenChange: (o: boolean) => void; onLaunch: (config: LaunchConfig) => Promise<void> }) {
   const [mode, setMode] = useState<AuctionMode>("live");
   const [err, setErr] = useState("");
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const n = (k: string) => Number(f.get(k));
     const base = n("base"), reserve = n("reserve"), inc = n("inc"), mins = n("hours") * 60 + n("mins");
     if (reserve < base) return setErr("Reserve price should be at least the starting price.");
     if (mins <= 0) return setErr("Set a countdown longer than zero.");
-    onLaunch({
-      id: p.id, projectId: p.id, title: p.name, location: p.location, image: p.image ?? horizonImage.url,
-      mode, basePrice: base, reservePrice: reserve, increment: inc, endsAt: Date.now() + mins * 60000,
-      pausedRemaining: null, status: "Live", bids: [], autoBids: {}, winner: null, invoice: null, specs: STANDARD_SPECS, extensions: 0,
-    });
+    setBusy(true);
+    setErr("");
+    try {
+      await onLaunch({ mode, basePrice: base, reservePrice: reserve, increment: inc, durationMs: mins * 60000 });
+    } catch (error) {
+      setErr(error instanceof Error ? error.message : "Could not launch the auction.");
+    } finally {
+      setBusy(false);
+    }
   };
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -58,7 +64,7 @@ export function LaunchAuctionDialog({ p, open, onOpenChange, onLaunch }: { p: Pr
           </div>
           <p className="rounded-md bg-warning/10 p-3 text-xs">Anti-sniping: a bid in the final 2 minutes adds 3 minutes to the countdown.</p>
           {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
-          <Button type="submit" className="w-full">Generate Passport & Launch Auction</Button>
+          <Button type="submit" className="w-full" disabled={busy}>{busy ? "Launching…" : "Generate Passport & Launch Auction"}</Button>
         </form>
       </DialogContent>
     </Dialog>

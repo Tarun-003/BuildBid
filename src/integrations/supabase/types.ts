@@ -215,6 +215,8 @@ export type Database = {
           amount: number
           auction_id: string
           client_id: string
+          client_name: string | null
+          client_ref: string | null
           id: string
           is_auto: boolean
           placed_at: string
@@ -224,6 +226,8 @@ export type Database = {
           amount: number
           auction_id: string
           client_id: string
+          client_name?: string | null
+          client_ref?: string | null
           id?: string
           is_auto?: boolean
           placed_at?: string
@@ -232,6 +236,8 @@ export type Database = {
           amount?: number
           auction_id?: string
           client_id?: string
+          client_name?: string | null
+          client_ref?: string | null
           id?: string
           is_auto?: boolean
           placed_at?: string

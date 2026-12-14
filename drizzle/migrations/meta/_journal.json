@@ -8,6 +8,20 @@
       "when": 1797142463341,
       "tag": "0000_buildbid_cloud_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797222228984,
+      "tag": "0001_seed_buildbid_demo_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797222283543,
+      "tag": "0002_add_bid_display_snapshots",
+      "breakpoints": true
     }
   ]
 }

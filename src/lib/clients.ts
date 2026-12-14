@@ -51,3 +51,6 @@ export const SEED_CLIENTS: Client[] = [
 ];
 
 export const DEMO_BUILDER = { email: "builder@buildbid.com", password: "builder123", name: "Vikram Rao" };
+
+/** Client IDs remain the public credential; auth uses a private synthetic email mapping. */
+export const clientAuthEmail = (clientId: string) => `${clientId.trim().toLowerCase()}@clients.buildbid.local`;
