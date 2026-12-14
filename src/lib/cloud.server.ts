@@ -385,7 +385,8 @@ export async function launchAuction(db: Db, userId: string, input: { projectId: 
   const inserted = await write.from("auctions").insert({
     project_id: access.id, builder_id: builder.id, title: project.name, location: project.location,
     image_url: project.image ?? horizonImage.url, mode: input.mode, base_price: input.basePrice,
-    increment: input.increment, ends_at: new Date(Date.now() + input.durationMs).toISOString(), status: "Live", specs: STANDARD_SPECS,
+    increment: input.increment, ends_at: new Date(Date.now() + input.durationMs).toISOString(), status: "Live",
+    specs: STANDARD_SPECS as unknown as Database["public"]["Tables"]["auctions"]["Insert"]["specs"],
   }).select("id").single();
   const auction = required(inserted.data, inserted.error);
   const reserve = await write.from("auction_private").insert({ auction_id: auction.id, builder_id: builder.id, reserve_price: input.reservePrice });

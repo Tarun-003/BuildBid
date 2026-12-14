@@ -23,7 +23,7 @@ export const Route = createFileRoute("/builder/projects/$projectId")({
 
 function ProjectPage() {
   const { projectId } = Route.useParams();
-  const { projects, updateProject, clients, addAuction, auctions } = useStore();
+  const { projects, updateProject, clients, launchAuction, auctions } = useStore();
   const navigate = useNavigate();
   const [passport, setPassport] = useState(false);
   const [launch, setLaunch] = useState(false);
@@ -59,11 +59,10 @@ function ProjectPage() {
       )}
       <ProjectWorkspace p={p} mode="builder" update={(fn) => updateProject(p.id, fn)} />
       <PassportDialog p={p} open={passport} onOpenChange={setPassport} />
-      <LaunchAuctionDialog p={p} open={launch} onOpenChange={setLaunch} onLaunch={(a) => {
-        updateProject(p.id, (x) => ({ ...x, status: "Released for Bid", passportId: `CP-${x.id.toUpperCase()}-${new Date().getFullYear()}` }));
-        addAuction(a);
+      <LaunchAuctionDialog p={p} open={launch} onOpenChange={setLaunch} onLaunch={async (config) => {
+        const result = await launchAuction({ projectId: p.id, ...config });
         setLaunch(false);
-        void navigate({ to: "/builder/auctions/$auctionId", params: { auctionId: a.id } });
+        void navigate({ to: "/builder/auctions/$auctionId", params: { auctionId: result.auctionId } });
       }} />
     </div>
   );

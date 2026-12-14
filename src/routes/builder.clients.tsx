@@ -10,7 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StatusBadge } from "@/components/app/StatusBadge";
 import { useStore } from "@/lib/store";
-import { generateActivationCode, generateClientId, type Client, type ClientType } from "@/lib/clients";
+import type { Client, ClientType } from "@/lib/clients";
 
 export const Route = createFileRoute("/builder/clients")({
   head: () => ({ meta: [{ title: "Clients & Access — BuildBid" }, { name: "description", content: "Register clients and manage access." }, { property: "og:title", content: "Clients & Access — BuildBid" }, { property: "og:description", content: "Register clients and manage access." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -28,25 +28,28 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 }
 
 function ClientsPage() {
-  const { clients, setClients } = useStore();
+  const { clients, registerClient, setClientEmd } = useStore();
   const [open, setOpen] = useState(false);
   const [created, setCreated] = useState<Client | null>(null);
   const [type, setType] = useState<ClientType>("Custom Build Client");
+  const [busy, setBusy] = useState(false);
 
-  const toggleEmd = (id: string, v: boolean) => setClients((cs) => cs.map((c) => (c.clientId === id ? { ...c, emdVerified: v } : c)));
+  const toggleEmd = (id: string, v: boolean) => {
+    void setClientEmd(id, v).catch((error: unknown) => toast.error(error instanceof Error ? error.message : "Could not update EMD verification"));
+  };
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const c: Client = {
-      clientId: generateClientId(clients.map((x) => x.clientId), new Date().getFullYear()),
-      activationCode: generateActivationCode(),
-      name: String(f.get("name")), phone: String(f.get("phone")), email: String(f.get("email")),
-      type, status: "Pending Activation", password: null, emdVerified: false,
-      createdAt: new Date().toISOString().slice(0, 10),
-    };
-    setClients((cs) => [c, ...cs]);
-    setCreated(c);
+    setBusy(true);
+    try {
+      const c = await registerClient({ name: String(f.get("name")), phone: String(f.get("phone")), email: String(f.get("email")), type });
+      setCreated(c);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not register client");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -111,7 +114,7 @@ function ClientsPage() {
                     <SelectContent><SelectItem value="Custom Build Client">Custom Build Client</SelectItem><SelectItem value="Auction Bidder">Auction Bidder</SelectItem></SelectContent>
                   </Select>
                 </div>
-                <Button type="submit" className="w-full">Register client</Button>
+                <Button type="submit" className="w-full" disabled={busy}>{busy ? "Registering…" : "Register client"}</Button>
               </form>
             </>
           )}
