@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { SEED_CLIENTS, activateClient, generateActivationCode, generateClientId, loginClient } from "../lib/clients";
+import {
+  SEED_CLIENTS,
+  activateClient,
+  generateActivationCode,
+  generateClientId,
+  loginClient,
+  validateBuilderSignup,
+} from "../lib/clients";
 
 describe("client access rules", () => {
   it("client ID follows CLT-YEAR-NNNN and is unique", () => {
@@ -20,5 +27,19 @@ describe("client access rules", () => {
     expect(loginClient(SEED_CLIENTS, "CLT-2026-8492", "x").ok).toBe(false);
     expect(loginClient(SEED_CLIENTS, "CLT-2026-3107", "demo1234").ok).toBe(true);
     expect(loginClient(SEED_CLIENTS, "CLT-2026-3107", "wrong").ok).toBe(false);
+  });
+  it("validates builder signup fields and normalizes name and email", () => {
+    expect(validateBuilderSignup("  ", "a@b.com", "password1", "password1").ok).toBe(false);
+    expect(validateBuilderSignup("Apex", "not-an-email", "password1", "password1").ok).toBe(false);
+    expect(validateBuilderSignup("Apex", "a@b.com", "short", "short").ok).toBe(false);
+    expect(validateBuilderSignup("Apex", "a@b.com", "password1", "password2").ok).toBe(false);
+    expect(
+      validateBuilderSignup("  Apex Homes  ", " Founder@Apex.COM ", "password1", "password1"),
+    ).toEqual({
+      ok: true,
+      name: "Apex Homes",
+      email: "founder@apex.com",
+      password: "password1",
+    });
   });
 });

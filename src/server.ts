@@ -50,6 +50,45 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+
+      if (
+        request.method === "POST" &&
+        (url.pathname === "/api/payments/webhook/razorpay" ||
+          url.pathname === "/api/payments/webhook/stripe")
+      ) {
+        const provider = url.pathname.endsWith("/razorpay") ? "razorpay" : "stripe";
+        const signature =
+          provider === "razorpay"
+            ? request.headers.get("x-razorpay-signature")
+            : request.headers.get("stripe-signature");
+        const rawBody = await request.text();
+        const [{ getMongoDb }, { processSignedPaymentWebhook }] = await Promise.all([
+          import("./lib/mongo.server"),
+          import("./lib/payments.server"),
+        ]);
+        const db = await getMongoDb();
+        const result = await processSignedPaymentWebhook(db, provider, rawBody, signature);
+        return new Response(JSON.stringify(result.body), {
+          status: result.status,
+          headers: { "content-type": "application/json; charset=utf-8" },
+        });
+      }
+
+      if (request.method === "GET" && url.pathname === "/api/payments/receipt") {
+        const paymentId = url.searchParams.get("id")?.trim() || "";
+        const download = url.searchParams.get("view") !== "1";
+        const [{ getMongoDb }, { getAuthUserFromRequest }, { renderAuthorizedReceiptResponse }] =
+          await Promise.all([
+            import("./lib/mongo.server"),
+            import("./lib/auth.server"),
+            import("./lib/payments.server"),
+          ]);
+        const db = await getMongoDb();
+        const session = getAuthUserFromRequest(request);
+        return await renderAuthorizedReceiptResponse(db, session, paymentId, download);
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

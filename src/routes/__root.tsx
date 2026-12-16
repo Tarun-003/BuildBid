@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -12,25 +13,29 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { I18nProvider, LANGUAGE_INIT_SCRIPT, useI18n } from "../lib/i18n";
 import { StoreProvider } from "../lib/store";
+import { THEME_INIT_SCRIPT, ThemeProvider } from "../lib/theme";
 import { DemoSwitcher } from "../components/app/DemoSwitcher";
 import { Toaster } from "../components/ui/sonner";
+import { TooltipProvider } from "../components/ui/tooltip";
 
 function NotFoundComponent() {
+  const { dict } = useI18n();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
+        <h1 className="text-7xl font-bold text-foreground">{dict.common.notFoundTitle}</h1>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">
+          {dict.common.notFoundHeading}
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">{dict.common.notFoundDesc}</p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            {dict.common.goHome}
           </Link>
         </div>
       </div>
@@ -41,6 +46,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const { dict } = useI18n();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -49,11 +55,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          {dict.common.errorPageTitle}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">{dict.common.errorPageDesc}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -62,13 +66,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            {dict.common.tryAgain}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            {dict.common.goHome}
           </a>
         </div>
       </div>
@@ -85,13 +89,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "BuildBid — Construction & Real Estate Auctions" },
-      { name: "description", content: "Builder and client portals for custom home builds and property auctions." },
+      {
+        name: "description",
+        content: "Builder and client portals for custom home builds and property auctions.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "BuildBid — Construction & Real Estate Auctions" },
-      { property: "og:description", content: "Builder and client portals for custom home builds and property auctions." },
+      {
+        property: "og:description",
+        content: "Builder and client portals for custom home builds and property auctions.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-          ],
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -99,7 +109,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -110,11 +124,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LANGUAGE_INIT_SCRIPT }} />
         <HeadContent />
       </head>
-      <body>
+      <body className="selection:bg-primary/25 selection:text-foreground">
         {children}
         <Scripts />
       </body>
@@ -124,15 +140,33 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const shellKey = pathname.startsWith("/builder")
+    ? "/builder"
+    : pathname.startsWith("/client")
+      ? "/client"
+      : pathname === "/user/login" || pathname === "/user/register"
+        ? pathname
+        : pathname.startsWith("/user") || pathname.startsWith("/properties")
+          ? "/user-portal"
+          : pathname;
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <StoreProvider>
-        <DemoSwitcher />
-        <Outlet />
-        <Toaster richColors position="top-right" />
-      </StoreProvider>
+      <ThemeProvider>
+        <I18nProvider>
+          <TooltipProvider delayDuration={250} skipDelayDuration={120}>
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <StoreProvider>
+              {import.meta.env.DEV && <DemoSwitcher />}
+              <div key={shellKey} className="bb-page-enter">
+                <Outlet />
+              </div>
+              <Toaster richColors position="top-right" />
+            </StoreProvider>
+          </TooltipProvider>
+        </I18nProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

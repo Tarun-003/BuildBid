@@ -20,7 +20,7 @@ Build a sleek 3-tab Auth screen:
 
 ### Builder Client Registry (Initial Module)
 
-- Inside the Builder sidebar, build the **"Clients & Access"** page where the Builder can click **"+ Register New Client"** (Name, Phone, Email, Client Type: *Custom Build Client* or *Auction Bidder*).
+- Inside the Builder sidebar, build the **"Clients & Access"** page where the Builder can click **"+ Register New Client"** (Name, Phone, Email, Client Type: _Custom Build Client_ or _Auction Bidder_).
 
 - Submitting auto-generates a unique `Client ID`, a 6-digit `Activation Code` with a 1-click Copy button, and toggles for **EMD Bid Verification** (`Verified` / `Unverified`).
 

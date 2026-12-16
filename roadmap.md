@@ -1,4 +1,5 @@
 # Current tasks
+
 - [ ] Create Cloud schema, strict RLS, seed rows, audit trails, and realtime publications.
 - [ ] Map Builder and Client ID activation/login to persistent authenticated accounts.
 - [ ] Replace React-only construction, client, and auction mutations with persistent server actions.

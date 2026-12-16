@@ -1,33 +1,11 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
  */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -37,6 +15,17 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Official Brand Palette */
+  --color-charcoal: #202124;
+  --color-graphite: #414247;
+  --color-champagne: #c6a875;
+  --color-warm-beige: #ddd2be;
+  --color-ivory: #f4f0e8;
+  --color-white: #ffffff;
+  --color-muted-brand: #77756f;
+
+  /* Semantic Color Mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -51,6 +40,9 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--champagne);
+  --color-gold-foreground: var(--champagne-foreground);
+  --color-champagne-ink: var(--champagne-ink);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -66,7 +58,15 @@
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Typography */
+  --font-sans:
+    "Inter", "Noto Sans Kannada", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Playfair Display", "Noto Serif Kannada", "Noto Serif Devanagari", "Noto Sans Kannada",
+    "Noto Sans Devanagari", Georgia, ui-serif, serif;
+
+  /* Sidebar */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -77,80 +77,148 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* ==========================================================================
+   BuildBid Charcoal & Champagne Architectural Identity — Light Theme
+   ========================================================================== */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --success: oklch(0.596 0.145 163.225);
-  --success-foreground: oklch(0.985 0.02 166);
-  --warning: oklch(0.769 0.188 70.08);
-  --warning-foreground: oklch(0.279 0.077 45.635);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.869 0.022 252.894);
-  --sidebar-primary: oklch(0.984 0.003 247.858);
-  --sidebar-primary-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(0.279 0.041 260.031);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  color-scheme: light;
+  --radius: 0.875rem;
+
+  /* Official Brand Constants */
+  --color-charcoal: #202124;
+  --color-graphite: #414247;
+  --color-champagne: #c6a875;
+  --color-warm-beige: #ddd2be;
+  --color-ivory: #f4f0e8;
+  --color-white: #ffffff;
+  --color-muted: #77756f;
+
+  /* Motion System Tokens */
+  --duration-fast: 200ms;
+  --duration-standard: 250ms;
+  --duration-dropdown: 180ms;
+  --duration-modal: 250ms;
+  --duration-page: 300ms;
+  --duration-theme: 300ms;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Light Theme Tokens */
+  --background: #f4f0e8;
+  --foreground: #202124;
+  --card: #ffffff;
+  --card-foreground: #202124;
+  --popover: #ffffff;
+  --popover-foreground: #202124;
+  --primary: #c6a875;
+  --primary-foreground: #202124;
+  --secondary: #ddd2be;
+  --secondary-foreground: #414247;
+  --muted: #ebe6dd;
+  --muted-foreground: #77756f;
+  --accent: #ebe4d7;
+  --accent-foreground: #202124;
+  --border: #ddd2be;
+  --input: #ffffff;
+  --ring: #a88c58;
+  --focus-border: #a88c58;
+
+  /* Champagne Accents (accessible ink on white/ivory) */
+  --champagne: #c6a875;
+  --champagne-foreground: #202124;
+  --champagne-ink: #7a5f32;
+
+  /* Semantic States */
+  --destructive: #b9382c;
+  --destructive-foreground: #ffffff;
+  --success: #2c6e49;
+  --success-foreground: #ffffff;
+  --warning: #b87d28;
+  --warning-foreground: #6e4914;
+
+  --chart-1: #c6a875;
+  --chart-2: #414247;
+  --chart-3: #77756f;
+  --chart-4: #a88c58;
+  --chart-5: #b9382c;
+
+  /* Premium Dark Charcoal Sidebar */
+  --sidebar: #202124;
+  --sidebar-foreground: #ddd2be;
+  --sidebar-primary: #c6a875;
+  --sidebar-primary-foreground: #202124;
+  --sidebar-accent: #2b2c30;
+  --sidebar-accent-foreground: #f4f0e8;
+  --sidebar-border: #34353a;
+  --sidebar-ring: #c6a875;
+
+  /* Elevation Tokens */
+  --shadow-card: 0 1px 3px rgba(32, 33, 36, 0.05), 0 12px 30px -16px rgba(32, 33, 36, 0.1);
+  --shadow-card-hover: 0 6px 16px rgba(32, 33, 36, 0.07), 0 22px 42px -18px rgba(32, 33, 36, 0.16);
+  --shadow-btn: 0 1px 2px rgba(32, 33, 36, 0.1), 0 6px 16px -8px rgba(168, 140, 88, 0.38);
+  --shadow-btn-hover: 0 4px 10px rgba(32, 33, 36, 0.14), 0 10px 22px -8px rgba(168, 140, 88, 0.48);
+  --card-border-hover: rgba(168, 140, 88, 0.45);
 }
 
+/* ==========================================================================
+   BuildBid Charcoal & Champagne Architectural Identity — Dark Theme
+   ========================================================================== */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+
+  --background: #202124;
+  --foreground: #f4f0e8;
+  --card: #2b2c30;
+  --card-foreground: #f4f0e8;
+  --popover: #2b2c30;
+  --popover-foreground: #f4f0e8;
+  --primary: #c6a875;
+  --primary-foreground: #202124;
+  --secondary: #414247;
+  --secondary-foreground: #f4f0e8;
+  --muted: #34353a;
+  --muted-foreground: #c3bfb5;
+  --accent: #34353a;
+  --accent-foreground: #f4f0e8;
+  --border: #414247;
+  --input: #2b2c30;
+  --ring: #c6a875;
+  --focus-border: #c6a875;
+
+  --champagne: #c6a875;
+  --champagne-foreground: #202124;
+  --champagne-ink: #c6a875;
+
+  --destructive: #d95c50;
+  --destructive-foreground: #ffffff;
+  --success: #52a876;
+  --success-foreground: #141916;
+  --warning: #dfb063;
+  --warning-foreground: #f1cb88;
+
+  --chart-1: #c6a875;
+  --chart-2: #ddd2be;
+  --chart-3: #8e8c84;
+  --chart-4: #a88c58;
+  --chart-5: #d95c50;
+
+  --sidebar: #1b1c1f;
+  --sidebar-foreground: #ddd2be;
+  --sidebar-primary: #c6a875;
+  --sidebar-primary-foreground: #202124;
+  --sidebar-accent: #2b2c30;
+  --sidebar-accent-foreground: #f4f0e8;
+  --sidebar-border: #34353a;
+  --sidebar-ring: #c6a875;
+
+  --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 16px 36px -18px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 22px 48px -18px rgba(0, 0, 0, 0.72);
+  --shadow-btn:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 6px 18px -6px rgba(198, 168, 117, 0.28);
+  --shadow-btn-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35), 0 10px 24px -6px rgba(198, 168, 117, 0.38);
+  --card-border-hover: rgba(198, 168, 117, 0.45);
 }
 
 @layer base {
@@ -162,5 +230,548 @@
     font-family: var(--font-sans);
     background-color: var(--color-background);
     color: var(--color-foreground);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(56rem 36rem at 12% -6%, rgba(198, 168, 117, 0.1), transparent 62%),
+      radial-gradient(48rem 34rem at 92% 8%, rgba(221, 210, 190, 0.28), transparent 62%),
+      linear-gradient(180deg, #f7f4ee 0%, #f4f0e8 100%);
+    background-attachment: fixed;
+    transition:
+      background-color var(--duration-theme) var(--ease-smooth),
+      color var(--duration-theme) var(--ease-smooth);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(56rem 36rem at 12% -6%, rgba(198, 168, 117, 0.08), transparent 62%),
+      radial-gradient(48rem 34rem at 92% 8%, rgba(65, 66, 71, 0.24), transparent 62%),
+      linear-gradient(180deg, #202124 0%, #191a1d 100%);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  html[lang="kn"] h1,
+  html[lang="kn"] h2,
+  html[lang="hi"] h1,
+  html[lang="hi"] h2 {
+    letter-spacing: normal;
+  }
+
+  html[lang="kn"] .uppercase,
+  html[lang="hi"] .uppercase {
+    letter-spacing: 0.02em;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  table {
+    font-family: var(--font-sans);
+  }
+
+  /* Subtle architectural blueprint grid overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, rgba(65, 66, 71, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(65, 66, 71, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 35%, transparent 100%);
+  }
+
+  .dark body::before {
+    background-image:
+      linear-gradient(to right, rgba(244, 240, 232, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 240, 232, 0.035) 1px, transparent 1px);
+  }
+}
+
+/* Smooth theme cross-fade applied briefly on toggle (300ms) */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 300ms !important;
+  transition-timing-function: var(--ease-smooth) !important;
+}
+
+html.theme-switching .bb-btn {
+  transition-duration: 200ms !important;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes bb-page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bb-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bb-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bb-modal-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes bb-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bb-dropdown-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+
+@keyframes bb-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bb-tooltip-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(2px) scale(0.97);
+  }
+}
+
+@keyframes bb-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Cinematic Landing Page Keyframes
+   ========================================================================== */
+@keyframes bb-hero-zoom {
+  from {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bb-word-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bb-line-draw-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bb-line-draw-y {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@layer components {
+  /* Architectural card surfaces */
+  .bg-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .dark .glass-panel {
+    background: linear-gradient(155deg, rgba(43, 44, 48, 0.94) 0%, rgba(36, 37, 41, 0.96) 100%);
+    border: 1px solid var(--border);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+      0 22px 54px -18px rgba(0, 0, 0, 0.72);
+  }
+
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    border: 1px solid var(--border);
+  }
+
+  .dark .glass-pill {
+    background: rgba(52, 53, 58, 0.8);
+    border: 1px solid var(--border);
+  }
+
+  /* ========================================================================
+     1. Page & Entrance Animations (300ms page)
+     ======================================================================== */
+  .bb-page-enter {
+    animation: bb-page-enter var(--duration-page) var(--ease-luxury) both;
+  }
+
+  .bb-fade-in {
+    animation: bb-fade-in var(--duration-standard) var(--ease-luxury) both;
+  }
+
+  .bb-fade-up {
+    animation: bb-fade-up var(--duration-page) var(--ease-luxury) both;
+  }
+
+  .bb-login-brand {
+    animation: bb-fade-in 300ms var(--ease-luxury) both;
+  }
+
+  .bb-login-form {
+    animation: bb-fade-up 300ms var(--ease-luxury) 60ms both;
+  }
+
+  .bb-stagger-1 {
+    animation: bb-fade-up 250ms var(--ease-luxury) 70ms both;
+  }
+
+  .bb-stagger-2 {
+    animation: bb-fade-up 250ms var(--ease-luxury) 120ms both;
+  }
+
+  .bb-stagger-3 {
+    animation: bb-fade-up 250ms var(--ease-luxury) 170ms both;
+  }
+
+  .bb-stagger-4 {
+    animation: bb-fade-up 250ms var(--ease-luxury) 220ms both;
+  }
+
+  .bb-error-enter {
+    animation: bb-error-in var(--duration-fast) var(--ease-luxury) both;
+  }
+
+  /* ========================================================================
+     2. Interactive Button Micro-interactions (200ms)
+     ======================================================================== */
+  .bb-btn {
+    transition-property:
+      transform, background-color, border-color, color, box-shadow, filter, opacity;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-luxury);
+    will-change: transform;
+  }
+
+  .bb-btn:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(0px) scale(0.98);
+    transition-duration: 100ms;
+  }
+
+  .bb-btn:disabled,
+  .bb-btn[aria-disabled="true"] {
+    transform: none !important;
+  }
+
+  /* ========================================================================
+     3. Interactive Cards & Widgets (250ms)
+     ======================================================================== */
+  .bb-card-interactive {
+    transition-property: transform, border-color, box-shadow, background-color;
+    transition-duration: var(--duration-standard);
+    transition-timing-function: var(--ease-luxury);
+    will-change: transform;
+  }
+
+  .bb-card-interactive:active {
+    transform: translateY(-1px);
+  }
+
+  /* ========================================================================
+     4. Inputs & Form Fields (200ms, Champagne focus ring)
+     ======================================================================== */
+  .bb-input {
+    transition-property: border-color, background-color, box-shadow, color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-smooth);
+  }
+
+  .bb-input::placeholder {
+    transition: opacity var(--duration-fast) var(--ease-smooth);
+  }
+
+  .bb-input:focus::placeholder {
+    opacity: 0.65;
+  }
+
+  .bb-input:focus-visible {
+    border-color: var(--focus-border);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 28%, transparent);
+  }
+
+  .bb-input[aria-invalid="true"] {
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--destructive) 18%, transparent);
+  }
+
+  /* ========================================================================
+     5. Modals (250ms) & Dropdowns (180ms)
+     ======================================================================== */
+  .bb-dialog-overlay[data-state="open"] {
+    animation: bb-fade-in 250ms var(--ease-smooth) forwards;
+  }
+  .bb-dialog-overlay[data-state="closed"] {
+    animation: bb-fade-in 180ms var(--ease-smooth) reverse forwards;
+  }
+
+  .bb-dialog-content[data-state="open"] {
+    animation: bb-modal-in 250ms var(--ease-luxury) forwards;
+  }
+  .bb-dialog-content[data-state="closed"] {
+    animation: bb-modal-out 180ms var(--ease-smooth) forwards;
+  }
+
+  .bb-dropdown-content[data-state="open"] {
+    animation: bb-dropdown-in 180ms var(--ease-luxury) forwards;
+  }
+  .bb-dropdown-content[data-state="closed"] {
+    animation: bb-dropdown-out 150ms var(--ease-smooth) forwards;
+  }
+
+  .bb-tooltip-content[data-state="delayed-open"],
+  .bb-tooltip-content[data-state="instant-open"] {
+    animation: bb-tooltip-in 180ms var(--ease-luxury) forwards;
+  }
+  .bb-tooltip-content[data-state="closed"] {
+    animation: bb-tooltip-out 130ms var(--ease-smooth) forwards;
+  }
+
+  /* ========================================================================
+     6. Cinematic Landing Page Animations & Scroll Reveals
+     ======================================================================== */
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .bb-hero-bg {
+    animation: bb-hero-zoom 950ms var(--ease-luxury) both;
+    will-change: transform, opacity;
+  }
+
+  .bb-hero-word {
+    display: inline-block;
+    animation: bb-word-reveal 520ms var(--ease-luxury) both;
+    will-change: transform, opacity;
+  }
+
+  .bb-arch-line-x {
+    transform-origin: left center;
+    animation: bb-line-draw-x 700ms var(--ease-luxury) 180ms both;
+  }
+
+  .bb-arch-line-y {
+    transform-origin: top center;
+    animation: bb-line-draw-y 700ms var(--ease-luxury) 220ms both;
+  }
+
+  .bb-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 520ms var(--ease-luxury),
+      transform 520ms var(--ease-luxury);
+    will-change: opacity, transform;
+  }
+
+  .bb-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .bb-reveal-image {
+    clip-path: inset(6% 0 0 0);
+    opacity: 0.25;
+    transform: scale(1.03);
+    transition:
+      clip-path 680ms var(--ease-luxury),
+      opacity 560ms var(--ease-luxury),
+      transform 680ms var(--ease-luxury);
+    will-change: clip-path, opacity, transform;
+  }
+
+  .bb-reveal-image.is-visible {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .bb-feature-card {
+    transition:
+      transform 250ms var(--ease-luxury),
+      box-shadow 250ms var(--ease-luxury),
+      border-color 250ms var(--ease-luxury),
+      background-color 250ms var(--ease-luxury);
+    will-change: transform;
+  }
+
+  .bb-feature-icon {
+    transition:
+      transform 250ms var(--ease-luxury),
+      background-color 250ms var(--ease-luxury),
+      border-color 250ms var(--ease-luxury);
+  }
+
+  .bb-img-zoom {
+    transition: transform 550ms var(--ease-luxury);
+    will-change: transform;
+  }
+}
+
+/* Hover lifts only on devices with fine hover pointers */
+@media (hover: hover) and (pointer: fine) {
+  .bb-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(-2px);
+  }
+
+  .bb-card-interactive:hover {
+    transform: translateY(-3px);
+    border-color: var(--card-border-hover);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .bb-feature-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(198, 168, 117, 0.65);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .bb-feature-card:hover .bb-feature-icon {
+    transform: translateY(-2px) scale(1.06);
+    border-color: rgba(198, 168, 117, 0.65);
+  }
+
+  .group\/photo:hover .bb-img-zoom {
+    transform: scale(1.045);
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bb-btn:hover,
+  .bb-btn:active,
+  .bb-card-interactive:hover,
+  .bb-card-interactive:active,
+  .bb-feature-card:hover,
+  .bb-feature-card:hover .bb-feature-icon,
+  .group\/photo:hover .bb-img-zoom {
+    transform: none !important;
+  }
+
+  .bb-reveal,
+  .bb-reveal-image {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }

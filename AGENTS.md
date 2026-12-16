@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## BuildBid architecture
+
 - All app data lives in React context (src/lib/store.tsx); no backend until the user asks — user constraint.
 - Access rules (ID/code generation, activation, client login) are pure functions in src/lib/clients.ts with tests in src/test/clients.test.ts — keeps rules testable and portable to a backend later.
 - Construction rules (progress, projected handover = plan + latest finished phase slip + approved change-order days, budget = base + finish add-ons + approved COs, release-for-bid gate) live in src/lib/construction.ts, tested in src/test/construction.test.ts.

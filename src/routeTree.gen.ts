@@ -10,23 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActivateRouteImport } from './routes/activate'
 import { Route as BuilderRouteImport } from './routes/builder'
 import { Route as ClientRouteImport } from './routes/client'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as BuilderIndexRouteImport } from './routes/builder.index'
 import { Route as BuilderClientsRouteImport } from './routes/builder.clients'
 import { Route as BuilderPaymentsRouteImport } from './routes/builder.payments'
+import { Route as BuilderPropertiesRouteImport } from './routes/builder.properties'
+import { Route as BuilderVisitsRouteImport } from './routes/builder.visits'
 import { Route as ClientIndexRouteImport } from './routes/client.index'
+import { Route as ClientPaymentsRouteImport } from './routes/client.payments'
 import { Route as ClientProjectRouteImport } from './routes/client.project'
+import { Route as PropertiesIndexRouteImport } from './routes/properties.index'
+import { Route as PropertiesPropertyIdRouteImport } from './routes/properties.$propertyId'
+import { Route as UserIndexRouteImport } from './routes/user.index'
+import { Route as UserDashboardRouteImport } from './routes/user.dashboard'
+import { Route as UserLoginRouteImport } from './routes/user.login'
+import { Route as UserRegisterRouteImport } from './routes/user.register'
 import { Route as BuilderAuctionsIndexRouteImport } from './routes/builder.auctions.index'
 import { Route as BuilderAuctionsAuctionIdRouteImport } from './routes/builder.auctions.$auctionId'
 import { Route as BuilderProjectsIndexRouteImport } from './routes/builder.projects.index'
 import { Route as BuilderProjectsProjectIdRouteImport } from './routes/builder.projects.$projectId'
 import { Route as ClientAuctionsIndexRouteImport } from './routes/client.auctions.index'
 import { Route as ClientAuctionsAuctionIdRouteImport } from './routes/client.auctions.$auctionId'
+import { Route as UserAuctionsIndexRouteImport } from './routes/user.auctions.index'
+import { Route as UserAuctionsAuctionIdRouteImport } from './routes/user.auctions.$auctionId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivateRoute = ActivateRouteImport.update({
+  id: '/activate',
+  path: '/activate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuilderRoute = BuilderRouteImport.update({
@@ -37,6 +57,21 @@ const BuilderRoute = BuilderRouteImport.update({
 const ClientRoute = ClientRouteImport.update({
   id: '/client',
   path: '/client',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuilderIndexRoute = BuilderIndexRouteImport.update({
@@ -54,15 +89,60 @@ const BuilderPaymentsRoute = BuilderPaymentsRouteImport.update({
   path: '/payments',
   getParentRoute: () => BuilderRoute,
 } as any)
+const BuilderPropertiesRoute = BuilderPropertiesRouteImport.update({
+  id: '/properties',
+  path: '/properties',
+  getParentRoute: () => BuilderRoute,
+} as any)
+const BuilderVisitsRoute = BuilderVisitsRouteImport.update({
+  id: '/visits',
+  path: '/visits',
+  getParentRoute: () => BuilderRoute,
+} as any)
 const ClientIndexRoute = ClientIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientPaymentsRoute = ClientPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
   getParentRoute: () => ClientRoute,
 } as any)
 const ClientProjectRoute = ClientProjectRouteImport.update({
   id: '/project',
   path: '/project',
   getParentRoute: () => ClientRoute,
+} as any)
+const PropertiesIndexRoute = PropertiesIndexRouteImport.update({
+  id: '/properties/',
+  path: '/properties/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertiesPropertyIdRoute = PropertiesPropertyIdRouteImport.update({
+  id: '/properties/$propertyId',
+  path: '/properties/$propertyId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserIndexRoute = UserIndexRouteImport.update({
+  id: '/user/',
+  path: '/user/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserDashboardRoute = UserDashboardRouteImport.update({
+  id: '/user/dashboard',
+  path: '/user/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserLoginRoute = UserLoginRouteImport.update({
+  id: '/user/login',
+  path: '/user/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserRegisterRoute = UserRegisterRouteImport.update({
+  id: '/user/register',
+  path: '/user/register',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BuilderAuctionsIndexRoute = BuilderAuctionsIndexRouteImport.update({
   id: '/auctions/',
@@ -96,107 +176,219 @@ const ClientAuctionsAuctionIdRoute = ClientAuctionsAuctionIdRouteImport.update({
   path: '/auctions/$auctionId',
   getParentRoute: () => ClientRoute,
 } as any)
+const UserAuctionsIndexRoute = UserAuctionsIndexRouteImport.update({
+  id: '/user/auctions/',
+  path: '/user/auctions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserAuctionsAuctionIdRoute = UserAuctionsAuctionIdRouteImport.update({
+  id: '/user/auctions/$auctionId',
+  path: '/user/auctions/$auctionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/activate': typeof ActivateRoute
   '/builder': typeof BuilderRouteWithChildren
   '/client': typeof ClientRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/builder/clients': typeof BuilderClientsRoute
   '/builder/payments': typeof BuilderPaymentsRoute
+  '/builder/properties': typeof BuilderPropertiesRoute
+  '/builder/visits': typeof BuilderVisitsRoute
+  '/client/payments': typeof ClientPaymentsRoute
   '/client/project': typeof ClientProjectRoute
+  '/properties/$propertyId': typeof PropertiesPropertyIdRoute
+  '/user/dashboard': typeof UserDashboardRoute
+  '/user/login': typeof UserLoginRoute
+  '/user/register': typeof UserRegisterRoute
   '/builder/': typeof BuilderIndexRoute
   '/client/': typeof ClientIndexRoute
+  '/properties/': typeof PropertiesIndexRoute
+  '/user/': typeof UserIndexRoute
   '/builder/auctions/$auctionId': typeof BuilderAuctionsAuctionIdRoute
   '/builder/projects/$projectId': typeof BuilderProjectsProjectIdRoute
   '/client/auctions/$auctionId': typeof ClientAuctionsAuctionIdRoute
+  '/user/auctions/$auctionId': typeof UserAuctionsAuctionIdRoute
   '/builder/auctions/': typeof BuilderAuctionsIndexRoute
   '/builder/projects/': typeof BuilderProjectsIndexRoute
   '/client/auctions/': typeof ClientAuctionsIndexRoute
+  '/user/auctions/': typeof UserAuctionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/activate': typeof ActivateRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/builder/clients': typeof BuilderClientsRoute
   '/builder/payments': typeof BuilderPaymentsRoute
+  '/builder/properties': typeof BuilderPropertiesRoute
+  '/builder/visits': typeof BuilderVisitsRoute
+  '/client/payments': typeof ClientPaymentsRoute
   '/client/project': typeof ClientProjectRoute
+  '/properties/$propertyId': typeof PropertiesPropertyIdRoute
+  '/user/dashboard': typeof UserDashboardRoute
+  '/user/login': typeof UserLoginRoute
+  '/user/register': typeof UserRegisterRoute
   '/builder': typeof BuilderIndexRoute
   '/client': typeof ClientIndexRoute
+  '/properties': typeof PropertiesIndexRoute
+  '/user': typeof UserIndexRoute
   '/builder/auctions/$auctionId': typeof BuilderAuctionsAuctionIdRoute
   '/builder/projects/$projectId': typeof BuilderProjectsProjectIdRoute
   '/client/auctions/$auctionId': typeof ClientAuctionsAuctionIdRoute
+  '/user/auctions/$auctionId': typeof UserAuctionsAuctionIdRoute
   '/builder/auctions': typeof BuilderAuctionsIndexRoute
   '/builder/projects': typeof BuilderProjectsIndexRoute
   '/client/auctions': typeof ClientAuctionsIndexRoute
+  '/user/auctions': typeof UserAuctionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/activate': typeof ActivateRoute
   '/builder': typeof BuilderRouteWithChildren
   '/client': typeof ClientRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/builder/clients': typeof BuilderClientsRoute
   '/builder/payments': typeof BuilderPaymentsRoute
+  '/builder/properties': typeof BuilderPropertiesRoute
+  '/builder/visits': typeof BuilderVisitsRoute
+  '/client/payments': typeof ClientPaymentsRoute
   '/client/project': typeof ClientProjectRoute
+  '/properties/$propertyId': typeof PropertiesPropertyIdRoute
+  '/user/dashboard': typeof UserDashboardRoute
+  '/user/login': typeof UserLoginRoute
+  '/user/register': typeof UserRegisterRoute
   '/builder/': typeof BuilderIndexRoute
   '/client/': typeof ClientIndexRoute
+  '/properties/': typeof PropertiesIndexRoute
+  '/user/': typeof UserIndexRoute
   '/builder/auctions/$auctionId': typeof BuilderAuctionsAuctionIdRoute
   '/builder/projects/$projectId': typeof BuilderProjectsProjectIdRoute
   '/client/auctions/$auctionId': typeof ClientAuctionsAuctionIdRoute
+  '/user/auctions/$auctionId': typeof UserAuctionsAuctionIdRoute
   '/builder/auctions/': typeof BuilderAuctionsIndexRoute
   '/builder/projects/': typeof BuilderProjectsIndexRoute
   '/client/auctions/': typeof ClientAuctionsIndexRoute
+  '/user/auctions/': typeof UserAuctionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/activate'
     | '/builder'
     | '/client'
+    | '/forgot-password'
+    | '/login'
+    | '/register'
     | '/builder/clients'
     | '/builder/payments'
+    | '/builder/properties'
+    | '/builder/visits'
+    | '/client/payments'
     | '/client/project'
+    | '/properties/$propertyId'
+    | '/user/dashboard'
+    | '/user/login'
+    | '/user/register'
     | '/builder/'
     | '/client/'
+    | '/properties/'
+    | '/user/'
     | '/builder/auctions/$auctionId'
     | '/builder/projects/$projectId'
     | '/client/auctions/$auctionId'
+    | '/user/auctions/$auctionId'
     | '/builder/auctions/'
     | '/builder/projects/'
     | '/client/auctions/'
+    | '/user/auctions/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/activate'
+    | '/forgot-password'
+    | '/login'
+    | '/register'
     | '/builder/clients'
     | '/builder/payments'
+    | '/builder/properties'
+    | '/builder/visits'
+    | '/client/payments'
     | '/client/project'
+    | '/properties/$propertyId'
+    | '/user/dashboard'
+    | '/user/login'
+    | '/user/register'
     | '/builder'
     | '/client'
+    | '/properties'
+    | '/user'
     | '/builder/auctions/$auctionId'
     | '/builder/projects/$projectId'
     | '/client/auctions/$auctionId'
+    | '/user/auctions/$auctionId'
     | '/builder/auctions'
     | '/builder/projects'
     | '/client/auctions'
+    | '/user/auctions'
   id:
     | '__root__'
     | '/'
+    | '/activate'
     | '/builder'
     | '/client'
+    | '/forgot-password'
+    | '/login'
+    | '/register'
     | '/builder/clients'
     | '/builder/payments'
+    | '/builder/properties'
+    | '/builder/visits'
+    | '/client/payments'
     | '/client/project'
+    | '/properties/$propertyId'
+    | '/user/dashboard'
+    | '/user/login'
+    | '/user/register'
     | '/builder/'
     | '/client/'
+    | '/properties/'
+    | '/user/'
     | '/builder/auctions/$auctionId'
     | '/builder/projects/$projectId'
     | '/client/auctions/$auctionId'
+    | '/user/auctions/$auctionId'
     | '/builder/auctions/'
     | '/builder/projects/'
     | '/client/auctions/'
+    | '/user/auctions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActivateRoute: typeof ActivateRoute
   BuilderRoute: typeof BuilderRouteWithChildren
   ClientRoute: typeof ClientRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
+  PropertiesPropertyIdRoute: typeof PropertiesPropertyIdRoute
+  UserDashboardRoute: typeof UserDashboardRoute
+  UserLoginRoute: typeof UserLoginRoute
+  UserRegisterRoute: typeof UserRegisterRoute
+  PropertiesIndexRoute: typeof PropertiesIndexRoute
+  UserIndexRoute: typeof UserIndexRoute
+  UserAuctionsAuctionIdRoute: typeof UserAuctionsAuctionIdRoute
+  UserAuctionsIndexRoute: typeof UserAuctionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -206,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activate': {
+      id: '/activate'
+      path: '/activate'
+      fullPath: '/activate'
+      preLoaderRoute: typeof ActivateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/builder': {
@@ -220,6 +419,27 @@ declare module '@tanstack/react-router' {
       path: '/client'
       fullPath: '/client'
       preLoaderRoute: typeof ClientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/builder/': {
@@ -243,11 +463,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuilderPaymentsRouteImport
       parentRoute: typeof BuilderRoute
     }
+    '/builder/properties': {
+      id: '/builder/properties'
+      path: '/properties'
+      fullPath: '/builder/properties'
+      preLoaderRoute: typeof BuilderPropertiesRouteImport
+      parentRoute: typeof BuilderRoute
+    }
+    '/builder/visits': {
+      id: '/builder/visits'
+      path: '/visits'
+      fullPath: '/builder/visits'
+      preLoaderRoute: typeof BuilderVisitsRouteImport
+      parentRoute: typeof BuilderRoute
+    }
     '/client/': {
       id: '/client/'
       path: '/'
       fullPath: '/client/'
       preLoaderRoute: typeof ClientIndexRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/payments': {
+      id: '/client/payments'
+      path: '/payments'
+      fullPath: '/client/payments'
+      preLoaderRoute: typeof ClientPaymentsRouteImport
       parentRoute: typeof ClientRoute
     }
     '/client/project': {
@@ -256,6 +497,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/client/project'
       preLoaderRoute: typeof ClientProjectRouteImport
       parentRoute: typeof ClientRoute
+    }
+    '/properties/': {
+      id: '/properties/'
+      path: '/properties'
+      fullPath: '/properties/'
+      preLoaderRoute: typeof PropertiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/properties/$propertyId': {
+      id: '/properties/$propertyId'
+      path: '/properties/$propertyId'
+      fullPath: '/properties/$propertyId'
+      preLoaderRoute: typeof PropertiesPropertyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user/': {
+      id: '/user/'
+      path: '/user'
+      fullPath: '/user/'
+      preLoaderRoute: typeof UserIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user/dashboard': {
+      id: '/user/dashboard'
+      path: '/user/dashboard'
+      fullPath: '/user/dashboard'
+      preLoaderRoute: typeof UserDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user/login': {
+      id: '/user/login'
+      path: '/user/login'
+      fullPath: '/user/login'
+      preLoaderRoute: typeof UserLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user/register': {
+      id: '/user/register'
+      path: '/user/register'
+      fullPath: '/user/register'
+      preLoaderRoute: typeof UserRegisterRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/builder/auctions/': {
       id: '/builder/auctions/'
@@ -299,12 +582,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientAuctionsAuctionIdRouteImport
       parentRoute: typeof ClientRoute
     }
+    '/user/auctions/': {
+      id: '/user/auctions/'
+      path: '/user/auctions'
+      fullPath: '/user/auctions/'
+      preLoaderRoute: typeof UserAuctionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user/auctions/$auctionId': {
+      id: '/user/auctions/$auctionId'
+      path: '/user/auctions/$auctionId'
+      fullPath: '/user/auctions/$auctionId'
+      preLoaderRoute: typeof UserAuctionsAuctionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface BuilderRouteChildren {
   BuilderClientsRoute: typeof BuilderClientsRoute
   BuilderPaymentsRoute: typeof BuilderPaymentsRoute
+  BuilderPropertiesRoute: typeof BuilderPropertiesRoute
+  BuilderVisitsRoute: typeof BuilderVisitsRoute
   BuilderIndexRoute: typeof BuilderIndexRoute
   BuilderAuctionsAuctionIdRoute: typeof BuilderAuctionsAuctionIdRoute
   BuilderProjectsProjectIdRoute: typeof BuilderProjectsProjectIdRoute
@@ -315,6 +614,8 @@ interface BuilderRouteChildren {
 const BuilderRouteChildren: BuilderRouteChildren = {
   BuilderClientsRoute: BuilderClientsRoute,
   BuilderPaymentsRoute: BuilderPaymentsRoute,
+  BuilderPropertiesRoute: BuilderPropertiesRoute,
+  BuilderVisitsRoute: BuilderVisitsRoute,
   BuilderIndexRoute: BuilderIndexRoute,
   BuilderAuctionsAuctionIdRoute: BuilderAuctionsAuctionIdRoute,
   BuilderProjectsProjectIdRoute: BuilderProjectsProjectIdRoute,
@@ -326,6 +627,7 @@ const BuilderRouteWithChildren =
   BuilderRoute._addFileChildren(BuilderRouteChildren)
 
 interface ClientRouteChildren {
+  ClientPaymentsRoute: typeof ClientPaymentsRoute
   ClientProjectRoute: typeof ClientProjectRoute
   ClientIndexRoute: typeof ClientIndexRoute
   ClientAuctionsAuctionIdRoute: typeof ClientAuctionsAuctionIdRoute
@@ -333,6 +635,7 @@ interface ClientRouteChildren {
 }
 
 const ClientRouteChildren: ClientRouteChildren = {
+  ClientPaymentsRoute: ClientPaymentsRoute,
   ClientProjectRoute: ClientProjectRoute,
   ClientIndexRoute: ClientIndexRoute,
   ClientAuctionsAuctionIdRoute: ClientAuctionsAuctionIdRoute,
@@ -344,8 +647,20 @@ const ClientRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActivateRoute: ActivateRoute,
   BuilderRoute: BuilderRouteWithChildren,
   ClientRoute: ClientRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  PropertiesPropertyIdRoute: PropertiesPropertyIdRoute,
+  UserDashboardRoute: UserDashboardRoute,
+  UserLoginRoute: UserLoginRoute,
+  UserRegisterRoute: UserRegisterRoute,
+  PropertiesIndexRoute: PropertiesIndexRoute,
+  UserIndexRoute: UserIndexRoute,
+  UserAuctionsAuctionIdRoute: UserAuctionsAuctionIdRoute,
+  UserAuctionsIndexRoute: UserAuctionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

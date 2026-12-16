@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { acceptWinningBid, highestBid, pauseAuction, resumeAuction, extendAuction, placeBid, seedAuctions, setAutoBid, type Auction } from "../lib/auction";
+import {
+  acceptWinningBid,
+  highestBid,
+  pauseAuction,
+  resumeAuction,
+  extendAuction,
+  placeBid,
+  seedAuctions,
+  setAutoBid,
+  type Auction,
+} from "../lib/auction";
 
 const NOW = 1_800_000_000_000;
 const base = () => seedAuctions(NOW)[0] as Auction;
