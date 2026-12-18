@@ -36,6 +36,7 @@ import horizonImage from "@/assets/horizon.asset.json";
 import {
   clearAuthSessionCookie,
   getAuthUserFromCookie,
+  issueAuthSessionToken,
   setAuthSessionCookie,
   type AuthRole,
 } from "./auth.server";
@@ -405,18 +406,35 @@ export async function signInWithPassword(
         : "Invalid login credentials",
     );
   }
-  setAuthSessionCookie(user._id, user.role);
-  return { ok: true as const, userId: user._id, role: user.role };
+  const sessionToken = setAuthSessionCookie(user._id, user.role);
+  return { ok: true as const, userId: user._id, role: user.role, sessionToken };
 }
 
-export async function signOutUser() {
-  clearAuthSessionCookie();
+export async function signOutUser(role?: AuthRole | null) {
+  const targetRole = role ?? getAuthUserFromCookie()?.role ?? null;
+  if (targetRole) {
+    clearAuthSessionCookie(targetRole);
+  }
   return { ok: true as const };
 }
 
-export async function getAuthStatus() {
-  const session = getAuthUserFromCookie();
-  return { userId: session?.userId ?? null, role: session?.role ?? null };
+export async function getAuthStatus(portalHint?: AuthRole | null) {
+  const session = getAuthUserFromCookie(portalHint);
+  if (!session) {
+    return { userId: null, role: null, sessionToken: null };
+  }
+  const db = await getMongoDb();
+  const user = await db
+    .collection<UserDoc>("users")
+    .findOne({ _id: session.userId }, { projection: { _id: 1, role: 1 } });
+  if (!user || user.role !== session.role) {
+    return { userId: null, role: null, sessionToken: null };
+  }
+  return {
+    userId: user._id,
+    role: user.role,
+    sessionToken: issueAuthSessionToken(user._id, user.role),
+  };
 }
 
 export async function getPublicMarketplaceData(db: Db): Promise<PublicMarketplace> {
@@ -993,6 +1011,45 @@ export async function createProject(
     hasCoordinates: doc.lat !== null && doc.lng !== null,
   });
   return mapProject(doc);
+}
+
+/** Assign or unassign a client to an existing custom construction project (builder-only). */
+export async function assignProjectClient(
+  db: Db,
+  userId: string,
+  projectId: string,
+  clientId: string | null,
+): Promise<Project> {
+  const builder = await requireBuilder(db, userId);
+  const projectDoc = await db.collection<ProjectDoc>("projects").findOne({
+    slug: projectId.trim(),
+    builderId: builder._id,
+  });
+  if (!projectDoc) throw new Error("The requested project was not found.");
+  if (projectDoc.kind !== "custom") {
+    throw new Error("Only custom build projects can be assigned to a client.");
+  }
+
+  let normalizedClientId: string | null = null;
+  if (clientId && clientId.trim()) {
+    const client = await db.collection<ClientDoc>("clients").findOne({
+      builderId: builder._id,
+      clientId: clientId.trim(),
+    });
+    if (!client) throw new Error("Selected client was not found.");
+    normalizedClientId = client.clientId;
+  }
+
+  await db
+    .collection<ProjectDoc>("projects")
+    .updateOne({ _id: projectDoc._id }, { $set: { clientId: normalizedClientId } });
+  await audit(db, builder._id, userId, "project.client_assigned", "project", projectDoc._id, {
+    slug: projectDoc.slug,
+    clientId: normalizedClientId ?? "unassigned",
+  });
+
+  const updated = await db.collection<ProjectDoc>("projects").findOne({ _id: projectDoc._id });
+  return mapProject(updated!);
 }
 
 /** Update a project's construction site location (builder-only, synced to linked auctions and visits). */

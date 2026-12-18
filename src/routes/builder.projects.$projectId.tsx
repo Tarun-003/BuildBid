@@ -1,7 +1,15 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, BadgeCheck, Gavel } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Gavel, UserCheck } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { StatusBadge } from "@/components/app/StatusBadge";
 import { ProjectWorkspace } from "@/components/construction/ProjectWorkspace";
 import { PassportDialog } from "@/components/construction/PassportDialog";
@@ -33,11 +41,13 @@ export const Route = createFileRoute("/builder/projects/$projectId")({
 
 function ProjectPage() {
   const { projectId } = Route.useParams();
-  const { projects, updateProject, clients, launchAuction, auctions } = useStore();
-  const { dict, tf, translateEnum } = useI18n();
+  const { projects, updateProject, assignProjectClient, clients, launchAuction, auctions } =
+    useStore();
+  const { dict, tf, translateEnum, translateError } = useI18n();
   const navigate = useNavigate();
   const [passport, setPassport] = useState(false);
   const [launch, setLaunch] = useState(false);
+  const [assignBusy, setAssignBusy] = useState(false);
   const p = projects.find((x) => x.id === projectId);
   if (!p) {
     return (
@@ -77,6 +87,47 @@ function ProjectPage() {
           {translateEnum("projectStatuses", p.status)}
         </StatusBadge>
       </div>
+      {p.kind === "custom" && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
+          <div className="flex items-center gap-2 text-sm">
+            <UserCheck className="size-4 text-champagne-ink" />
+            <span className="font-medium">Assigned client:</span>
+            <span className="text-muted-foreground">
+              {owner ? `${owner.name} (${owner.clientId})` : dict.builder.unassignedClient}
+            </span>
+          </div>
+          <Select
+            value={p.clientId ?? "__none__"}
+            disabled={assignBusy}
+            onValueChange={(val) => {
+              const nextId = val === "__none__" ? null : val;
+              setAssignBusy(true);
+              void assignProjectClient(p.id, nextId)
+                .then(() => {
+                  toast.success(nextId ? "Client assigned to project" : "Client unassigned");
+                })
+                .catch((error: unknown) => {
+                  toast.error(translateError(error));
+                })
+                .finally(() => {
+                  setAssignBusy(false);
+                });
+            }}
+          >
+            <SelectTrigger className="w-full sm:w-64" aria-label="Assign client to project">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__none__">{dict.builder.unassignedClient}</SelectItem>
+              {clients.map((c) => (
+                <SelectItem key={c.clientId} value={c.clientId}>
+                  {c.name} ({c.clientId})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
       {canRelease(p) && (
         <div className="grid gap-4 rounded-xl border border-success/40 bg-success/10 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
           <div>

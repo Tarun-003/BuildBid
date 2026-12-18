@@ -286,7 +286,7 @@ export function PaymentTransactionsTable({
                         {txn.receiptUrl && (
                           <Button asChild size="icon" variant="outline" className="size-8">
                             <a
-                              href={txn.receiptUrl}
+                              href={`${txn.receiptUrl}&portal=${mode}`}
                               download
                               aria-label={`${dict.payments.downloadReceipt} ${txn.transactionId}`}
                               title={dict.payments.downloadReceipt}

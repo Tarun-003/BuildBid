@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import type { Client, ClientType } from "./clients";
@@ -13,7 +14,14 @@ import type {
   UserProfile,
   UserSummaryForBuilder,
 } from "./marketplace";
-import type { AuthRole } from "./auth.server";
+import {
+  clearTabSessionToken,
+  getActiveTabRole,
+  getPortalScopeForPath,
+  getTabSessionToken,
+  setTabSessionToken,
+  type AuthRole,
+} from "./tab-session";
 import { useI18n } from "./i18n";
 import type {
   CreatePaymentRequestInput,
@@ -26,6 +34,7 @@ import type {
   UpdatePaymentStatusInput,
 } from "./payments";
 import {
+  assignProjectClientFn,
   controlAuctionFn,
   createPaymentRequestFn,
   createProjectFn,
@@ -102,6 +111,7 @@ interface Store {
   ) => Promise<{ userId: string; role: AuthRole }>;
   signOut: () => Promise<void>;
   createProject: (input: CreateProjectInput) => Promise<Project>;
+  assignProjectClient: (projectId: string, clientId: string | null) => Promise<Project>;
   updateProject: (id: string, fn: (p: Project) => Project) => void;
   updateProjectLocation: (input: UpdateProjectLocationInput) => Promise<Project>;
   geocodeAddress: (address: string) => Promise<{
@@ -245,6 +255,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const setEmd = useServerFn(setClientEmdFn);
   const doSetUserEligibility = useServerFn(setUserEligibilityFn);
   const doCreateProject = useServerFn(createProjectFn);
+  const doAssignProjectClient = useServerFn(assignProjectClientFn);
   const syncProject = useServerFn(syncProjectFn);
   const doUpdateProjectLocation = useServerFn(updateProjectLocationFn);
   const doGeocodeAddress = useServerFn(geocodeAddressFn);
@@ -269,29 +280,58 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const doSubmitPaymentProof = useServerFn(submitClientPaymentProofFn);
   const doInitiateGatewayCheckout = useServerFn(initiateGatewayCheckoutFn);
   const doVerifyGatewayPayment = useServerFn(verifyClientGatewayPaymentFn);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const portalScope = getPortalScopeForPath(pathname);
   const [authReady, setAuthReady] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
+  const [activeRole, setActiveRole] = useState<AuthRole | null>(null);
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const prevAuctionsRef = useRef<Auction[]>([]);
 
   useEffect(() => {
     let mounted = true;
+    const expectedScope = portalScope ?? getActiveTabRole(pathname);
+    const localToken = expectedScope ? getTabSessionToken(pathname, expectedScope) : null;
+    if (!localToken) {
+      setUserId(null);
+      setActiveRole(null);
+      setAuthReady(true);
+      return () => {
+        mounted = false;
+      };
+    }
     void getAuthStatus()
       .then((res) => {
         if (!mounted) return;
-        setUserId(res.userId);
+        if (res.userId && res.role) {
+          setUserId(res.userId);
+          setActiveRole(res.role);
+        } else {
+          if (expectedScope && getTabSessionToken(pathname, expectedScope)) {
+            clearTabSessionToken(expectedScope);
+          }
+          setUserId(null);
+          setActiveRole(null);
+        }
         setAuthReady(true);
       })
       .catch(() => {
         if (!mounted) return;
         setUserId(null);
+        setActiveRole(null);
         setAuthReady(true);
       });
     return () => {
       mounted = false;
-      for (const timer of timers.current.values()) clearTimeout(timer);
     };
-  }, [getAuthStatus]);
+  }, [getAuthStatus, pathname, portalScope]);
+
+  useEffect(() => {
+    const activeTimers = timers.current;
+    return () => {
+      for (const timer of activeTimers.values()) clearTimeout(timer);
+    };
+  }, []);
 
   const publicQuery = useQuery({
     queryKey: ["public-marketplace"],
@@ -302,9 +342,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   });
 
   const query = useQuery({
-    queryKey: ["bootstrap", userId],
+    queryKey: ["bootstrap", activeRole ?? "none", userId],
     queryFn: () => getBootstrap(),
-    enabled: authReady && Boolean(userId),
+    enabled: authReady && Boolean(userId) && Boolean(activeRole),
     staleTime: 0,
     refetchInterval: 4000,
     retry: 1,
@@ -366,7 +406,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       },
     });
     prevAuctionsRef.current = [];
+    setTabSessionToken(res.role, res.sessionToken);
     setUserId(res.userId);
+    setActiveRole(res.role);
     setAuthReady(true);
     await refresh();
     return { userId: res.userId, role: res.role };
@@ -376,16 +418,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     for (const timer of timers.current.values()) clearTimeout(timer);
     timers.current.clear();
     prevAuctionsRef.current = [];
+    const roleToSignOut = data.session?.role ?? activeRole ?? portalScope;
     await queryClient.cancelQueries({ queryKey: ["bootstrap"] });
     queryClient.removeQueries({ queryKey: ["bootstrap"] });
-    await doSignOut();
+    clearTabSessionToken(roleToSignOut);
+    await doSignOut({ data: roleToSignOut ? { role: roleToSignOut } : {} });
     setUserId(null);
+    setActiveRole(null);
     await queryClient.invalidateQueries({ queryKey: ["public-marketplace"] });
   };
 
   const updateProject = (id: string, fn: (p: Project) => Project) => {
-    if (!userId) return;
-    const key = ["bootstrap", userId] as const;
+    if (!userId || !activeRole) return;
+    const key = ["bootstrap", activeRole, userId] as const;
     const cached = queryClient.getQueryData<Bootstrap>(key);
     const current = cached?.projects.find((p) => p.id === id);
     if (!cached || !current) return;
@@ -416,6 +461,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const createProject = async (input: CreateProjectInput) => {
     const project = await doCreateProject({ data: input });
+    await refresh();
+    return project;
+  };
+  const assignProjectClient = async (projectId: string, clientId: string | null) => {
+    const project = await doAssignProjectClient({ data: { projectId, clientId } });
     await refresh();
     return project;
   };
@@ -588,10 +638,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         ...data,
         publicProperties: publicData.properties,
         publicAuctions: publicData.auctions,
-        isLoading: !authReady || (Boolean(userId) && query.isLoading),
+        isLoading: !authReady || (Boolean(userId) && Boolean(activeRole) && query.isPending),
         signIn,
         signOut,
         createProject,
+        assignProjectClient,
         updateProject,
         updateProjectLocation,
         geocodeAddress,

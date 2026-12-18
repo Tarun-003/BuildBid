@@ -51,7 +51,7 @@ function DevDemoSwitcherInner() {
   const handleSignIn = async (
     email: string,
     password: string,
-    to: "/builder/clients" | "/client" | "/user/dashboard",
+    to: "/builder/dashboard" | "/client/dashboard" | "/user/dashboard",
   ) => {
     try {
       await storeSignIn(email, password);
@@ -96,7 +96,7 @@ function DevDemoSwitcherInner() {
             type="button"
             className={btn(session?.role === "builder")}
             onClick={() =>
-              void handleSignIn(DEMO_BUILDER.email, DEMO_BUILDER.password, "/builder/clients")
+              void handleSignIn(DEMO_BUILDER.email, DEMO_BUILDER.password, "/builder/dashboard")
             }
           >
             {dict.common.roleBuilder}
@@ -104,7 +104,9 @@ function DevDemoSwitcherInner() {
           <button
             type="button"
             className={btn(session?.role === "client" && session.clientId === CLIENT_DEMO)}
-            onClick={() => void handleSignIn(clientAuthEmail(CLIENT_DEMO), "demo1234", "/client")}
+            onClick={() =>
+              void handleSignIn(clientAuthEmail(CLIENT_DEMO), "demo1234", "/client/dashboard")
+            }
           >
             {dict.common.roleClient}
           </button>

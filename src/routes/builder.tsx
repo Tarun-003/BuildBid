@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { LanguageSelector } from "@/components/app/LanguageSelector";
 import { Logo } from "@/components/app/Logo";
-import { NotSignedIn } from "@/components/app/NotSignedIn";
+import { NotSignedIn, PortalLoading } from "@/components/app/NotSignedIn";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useI18n } from "@/lib/i18n";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/builder")({ component: BuilderLayout });
 const SIDEBAR_STORAGE_KEY = "buildbid-sidebar-collapsed";
 
 function BuilderLayout() {
-  const { session, signOut } = useStore();
+  const { session, signOut, isLoading } = useStore();
   const { dict, tf, language } = useI18n();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -37,7 +37,7 @@ function BuilderLayout() {
   const [indicator, setIndicator] = useState<{ top: number; height: number } | null>(null);
 
   const navItems = [
-    { to: "/builder", label: dict.nav.overview, icon: LayoutDashboard, exact: true },
+    { to: "/builder/dashboard", label: dict.nav.overview, icon: LayoutDashboard, exact: true },
     { to: "/builder/clients", label: dict.nav.clientsAccess, icon: Users },
     { to: "/builder/projects", label: dict.nav.projects, icon: HardHat },
     { to: "/builder/properties", label: dict.nav.marketplaceListings, icon: Building2 },
@@ -93,6 +93,7 @@ function BuilderLayout() {
     };
   }, [pathname, collapsed, language, updateIndicator]);
 
+  if (isLoading && session?.role !== "builder") return <PortalLoading role="Builder" />;
   if (session?.role !== "builder") return <NotSignedIn role="Builder" />;
 
   const handleSignOut = async () => {

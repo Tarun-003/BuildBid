@@ -1,11 +1,22 @@
-import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Link, createFileRoute, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { AUTH_SUBMIT_CLASS, AuthError, AuthField, AuthShell } from "@/components/auth/AuthShell";
 import { activateClientFn } from "@/lib/cloud.functions";
 import { useI18n } from "@/lib/i18n";
+
+function parseActivateParams(searchStr: string): { clientId: string; code: string } {
+  const raw = searchStr.startsWith("?") ? searchStr.slice(1) : searchStr;
+  const params = new URLSearchParams(raw);
+  const clientId = (params.get("clientId") ?? "")
+    .replace(/^"+|"+$/g, "")
+    .trim()
+    .toUpperCase();
+  const code = (params.get("code") ?? "").replace(/^"+|"+$/g, "").trim();
+  return { clientId, code };
+}
 
 export const Route = createFileRoute("/activate")({
   head: () => ({
@@ -19,10 +30,24 @@ export const Route = createFileRoute("/activate")({
 
 function ActivatePage() {
   const navigate = useNavigate();
+  const searchStr = useRouterState({ select: (s) => s.location.searchStr });
   const { dict, translateError } = useI18n();
   const activateClient = useServerFn(activateClientFn);
+  const initialParams = parseActivateParams(
+    searchStr || (typeof window !== "undefined" ? window.location.search : ""),
+  );
+  const [clientIdValue, setClientIdValue] = useState(initialParams.clientId);
+  const [codeValue, setCodeValue] = useState(initialParams.code);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const next = parseActivateParams(
+      searchStr || (typeof window !== "undefined" ? window.location.search : ""),
+    );
+    if (next.clientId) setClientIdValue(next.clientId);
+    if (next.code) setCodeValue(next.code);
+  }, [searchStr]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -88,6 +113,8 @@ function ActivatePage() {
           name="cid"
           label={dict.auth.clientIdLabel}
           required
+          value={clientIdValue}
+          onChange={(e) => setClientIdValue(e.target.value.toUpperCase())}
           placeholder="CLT-2026-8492"
           className="font-mono uppercase"
         />
@@ -99,6 +126,8 @@ function ActivatePage() {
           inputMode="numeric"
           maxLength={6}
           pattern="\d{6}"
+          value={codeValue}
+          onChange={(e) => setCodeValue(e.target.value)}
           placeholder={dict.auth.sixDigitCodePlaceholder}
           className="font-mono tracking-widest"
         />

@@ -163,14 +163,14 @@ export function TransactionDetailDialog({
               {payment.receiptUrl && (
                 <>
                   <Button asChild size="sm" variant="outline">
-                    <a href={payment.receiptUrl} download>
+                    <a href={`${payment.receiptUrl}&portal=${mode}`} download>
                       <Download className="size-3.5" />
                       {dict.payments.downloadReceipt}
                     </a>
                   </Button>
                   <Button asChild size="sm" variant="ghost">
                     <a
-                      href={`${payment.receiptUrl}&view=1`}
+                      href={`${payment.receiptUrl}&portal=${mode}&view=1`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

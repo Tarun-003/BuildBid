@@ -19,6 +19,7 @@ import { StatusBadge } from "@/components/app/StatusBadge";
 import { useNow } from "@/components/auction/useNow";
 import { PropertyCard } from "@/components/marketplace/PropertyCard";
 import { UserPortalShell } from "@/components/marketplace/UserPortalShell";
+import { PortalLoading } from "@/components/app/NotSignedIn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -56,6 +57,7 @@ function UserDashboardPage() {
   const {
     session,
     userProfile,
+    isLoading,
     publicProperties,
     auctions,
     inquiries,
@@ -89,6 +91,14 @@ function UserDashboardPage() {
     if (userProfile.emdAmount > 0) setEmdAmount(String(userProfile.emdAmount));
     if (userProfile.emdReference) setEmdReference(userProfile.emdReference);
   }, [userProfile]);
+
+  if (isLoading && (session?.role !== "user" || !userProfile)) {
+    return (
+      <UserPortalShell>
+        <PortalLoading role="User" />
+      </UserPortalShell>
+    );
+  }
 
   if (session?.role !== "user" || !userProfile) {
     return (

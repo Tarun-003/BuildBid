@@ -52,7 +52,7 @@ function RegisterPage() {
       toast.success(dict.auth.builderCreatedToast, {
         description: tf(dict.auth.builderCreatedDesc, { name: created.name }),
       });
-      void navigate({ to: "/builder/clients" });
+      void navigate({ to: "/builder/dashboard" });
     } catch (error) {
       setErr(translateError(error, dict.errors["Could not create builder account."]));
     } finally {

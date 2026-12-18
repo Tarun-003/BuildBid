@@ -18,10 +18,12 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as BuilderIndexRouteImport } from './routes/builder.index'
 import { Route as BuilderClientsRouteImport } from './routes/builder.clients'
+import { Route as BuilderDashboardRouteImport } from './routes/builder.dashboard'
 import { Route as BuilderPaymentsRouteImport } from './routes/builder.payments'
 import { Route as BuilderPropertiesRouteImport } from './routes/builder.properties'
 import { Route as BuilderVisitsRouteImport } from './routes/builder.visits'
 import { Route as ClientIndexRouteImport } from './routes/client.index'
+import { Route as ClientDashboardRouteImport } from './routes/client.dashboard'
 import { Route as ClientPaymentsRouteImport } from './routes/client.payments'
 import { Route as ClientProjectRouteImport } from './routes/client.project'
 import { Route as PropertiesIndexRouteImport } from './routes/properties.index'
@@ -84,6 +86,11 @@ const BuilderClientsRoute = BuilderClientsRouteImport.update({
   path: '/clients',
   getParentRoute: () => BuilderRoute,
 } as any)
+const BuilderDashboardRoute = BuilderDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => BuilderRoute,
+} as any)
 const BuilderPaymentsRoute = BuilderPaymentsRouteImport.update({
   id: '/payments',
   path: '/payments',
@@ -102,6 +109,11 @@ const BuilderVisitsRoute = BuilderVisitsRouteImport.update({
 const ClientIndexRoute = ClientIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientDashboardRoute = ClientDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => ClientRoute,
 } as any)
 const ClientPaymentsRoute = ClientPaymentsRouteImport.update({
@@ -196,9 +208,11 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/builder/clients': typeof BuilderClientsRoute
+  '/builder/dashboard': typeof BuilderDashboardRoute
   '/builder/payments': typeof BuilderPaymentsRoute
   '/builder/properties': typeof BuilderPropertiesRoute
   '/builder/visits': typeof BuilderVisitsRoute
+  '/client/dashboard': typeof ClientDashboardRoute
   '/client/payments': typeof ClientPaymentsRoute
   '/client/project': typeof ClientProjectRoute
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
@@ -225,9 +239,11 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/builder/clients': typeof BuilderClientsRoute
+  '/builder/dashboard': typeof BuilderDashboardRoute
   '/builder/payments': typeof BuilderPaymentsRoute
   '/builder/properties': typeof BuilderPropertiesRoute
   '/builder/visits': typeof BuilderVisitsRoute
+  '/client/dashboard': typeof ClientDashboardRoute
   '/client/payments': typeof ClientPaymentsRoute
   '/client/project': typeof ClientProjectRoute
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
@@ -257,9 +273,11 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/builder/clients': typeof BuilderClientsRoute
+  '/builder/dashboard': typeof BuilderDashboardRoute
   '/builder/payments': typeof BuilderPaymentsRoute
   '/builder/properties': typeof BuilderPropertiesRoute
   '/builder/visits': typeof BuilderVisitsRoute
+  '/client/dashboard': typeof ClientDashboardRoute
   '/client/payments': typeof ClientPaymentsRoute
   '/client/project': typeof ClientProjectRoute
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
@@ -290,9 +308,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/builder/clients'
+    | '/builder/dashboard'
     | '/builder/payments'
     | '/builder/properties'
     | '/builder/visits'
+    | '/client/dashboard'
     | '/client/payments'
     | '/client/project'
     | '/properties/$propertyId'
@@ -319,9 +339,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/builder/clients'
+    | '/builder/dashboard'
     | '/builder/payments'
     | '/builder/properties'
     | '/builder/visits'
+    | '/client/dashboard'
     | '/client/payments'
     | '/client/project'
     | '/properties/$propertyId'
@@ -350,9 +372,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/builder/clients'
+    | '/builder/dashboard'
     | '/builder/payments'
     | '/builder/properties'
     | '/builder/visits'
+    | '/client/dashboard'
     | '/client/payments'
     | '/client/project'
     | '/properties/$propertyId'
@@ -456,6 +480,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuilderClientsRouteImport
       parentRoute: typeof BuilderRoute
     }
+    '/builder/dashboard': {
+      id: '/builder/dashboard'
+      path: '/dashboard'
+      fullPath: '/builder/dashboard'
+      preLoaderRoute: typeof BuilderDashboardRouteImport
+      parentRoute: typeof BuilderRoute
+    }
     '/builder/payments': {
       id: '/builder/payments'
       path: '/payments'
@@ -482,6 +513,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/client/'
       preLoaderRoute: typeof ClientIndexRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/dashboard': {
+      id: '/client/dashboard'
+      path: '/dashboard'
+      fullPath: '/client/dashboard'
+      preLoaderRoute: typeof ClientDashboardRouteImport
       parentRoute: typeof ClientRoute
     }
     '/client/payments': {
@@ -601,6 +639,7 @@ declare module '@tanstack/react-router' {
 
 interface BuilderRouteChildren {
   BuilderClientsRoute: typeof BuilderClientsRoute
+  BuilderDashboardRoute: typeof BuilderDashboardRoute
   BuilderPaymentsRoute: typeof BuilderPaymentsRoute
   BuilderPropertiesRoute: typeof BuilderPropertiesRoute
   BuilderVisitsRoute: typeof BuilderVisitsRoute
@@ -613,6 +652,7 @@ interface BuilderRouteChildren {
 
 const BuilderRouteChildren: BuilderRouteChildren = {
   BuilderClientsRoute: BuilderClientsRoute,
+  BuilderDashboardRoute: BuilderDashboardRoute,
   BuilderPaymentsRoute: BuilderPaymentsRoute,
   BuilderPropertiesRoute: BuilderPropertiesRoute,
   BuilderVisitsRoute: BuilderVisitsRoute,
@@ -627,6 +667,7 @@ const BuilderRouteWithChildren =
   BuilderRoute._addFileChildren(BuilderRouteChildren)
 
 interface ClientRouteChildren {
+  ClientDashboardRoute: typeof ClientDashboardRoute
   ClientPaymentsRoute: typeof ClientPaymentsRoute
   ClientProjectRoute: typeof ClientProjectRoute
   ClientIndexRoute: typeof ClientIndexRoute
@@ -635,6 +676,7 @@ interface ClientRouteChildren {
 }
 
 const ClientRouteChildren: ClientRouteChildren = {
+  ClientDashboardRoute: ClientDashboardRoute,
   ClientPaymentsRoute: ClientPaymentsRoute,
   ClientProjectRoute: ClientProjectRoute,
   ClientIndexRoute: ClientIndexRoute,

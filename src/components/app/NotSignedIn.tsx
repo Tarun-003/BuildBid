@@ -1,7 +1,32 @@
 import { Link } from "@tanstack/react-router";
-import { Lock } from "lucide-react";
+import { Loader2, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+
+export function PortalLoading({ role }: { role: "Builder" | "Client" | "User" | string }) {
+  const { dict } = useI18n();
+  const roleLabel =
+    role === "Builder"
+      ? dict.common.roleBuilder
+      : role === "Client"
+        ? dict.common.roleClient
+        : role === "User"
+          ? dict.common.roleUser
+          : role;
+
+  return (
+    <div
+      className="flex min-h-[60vh] items-center justify-center px-4"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="glass-panel flex max-w-sm items-center gap-3 rounded-2xl px-6 py-4 text-sm text-muted-foreground">
+        <Loader2 className="size-4 animate-spin text-champagne-ink" aria-hidden="true" />
+        <span>Loading {roleLabel} workspace…</span>
+      </div>
+    </div>
+  );
+}
 
 export function NotSignedIn({ role }: { role: "Builder" | "Client" | "User" | string }) {
   const { dict, tf } = useI18n();

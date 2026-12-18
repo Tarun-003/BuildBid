@@ -39,8 +39,10 @@ function SignInPage() {
     setErr("");
     setBusy(true);
     try {
-      await signIn(email, password, { disallowRole: "user" });
-      void navigate({ to: role === "builder" ? "/builder/clients" : "/client" });
+      const res = await signIn(email, password, { disallowRole: "user" });
+      void navigate({
+        to: res.role === "builder" ? "/builder/dashboard" : "/client/dashboard",
+      });
     } catch (error) {
       setErr(translateError(error, dict.errors["Could not sign in."]));
     } finally {

@@ -253,7 +253,7 @@ export function InvoicesRequestsPanel({
                     )}
                     {paidTxn?.receiptUrl && (
                       <Button asChild size="sm" variant="outline">
-                        <a href={paidTxn.receiptUrl} download>
+                        <a href={`${paidTxn.receiptUrl}&portal=builder`} download>
                           <Download className="size-3.5" />
                           {dict.payments.receiptBtn}
                         </a>

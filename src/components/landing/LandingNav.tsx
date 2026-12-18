@@ -73,9 +73,9 @@ export function LandingNav() {
 
   const portalLink =
     session?.role === "builder"
-      ? "/builder/clients"
+      ? "/builder/dashboard"
       : session?.role === "client"
-        ? "/client"
+        ? "/client/dashboard"
         : session?.role === "user"
           ? "/user/dashboard"
           : "/user/login";

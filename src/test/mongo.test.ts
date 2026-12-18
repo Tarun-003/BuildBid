@@ -1,6 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import {
   activateClientAccount,
+  assignProjectClient,
   controlAuctionForBuilder,
   createProject,
   getBootstrapData,
@@ -226,6 +227,29 @@ describe("MongoDB backend integration", () => {
       "oakridge-villa-plot-7",
       "oakridge-villa-plot-7-2",
     ]);
+
+    const zenithClient = await registerClient(db, zenith!.userId, {
+      name: "Kiran Custom",
+      phone: "+91 98000 33333",
+      email: "kiran@example.com",
+      type: "Custom Build Client",
+    });
+    const assigned = await assignProjectClient(
+      db,
+      zenith!.userId,
+      "oakridge-villa-plot-7-2",
+      zenithClient.clientId,
+    );
+    expect(assigned.clientId).toBe(zenithClient.clientId);
+
+    // Activate client and confirm builder-only assignment cannot be called by client
+    await activateClientAccount(zenithClient.clientId, zenithClient.activationCode, "clientpass1");
+    const activatedClientDoc = await db
+      .collection<ClientDoc>("clients")
+      .findOne({ clientId: zenithClient.clientId });
+    await expect(
+      assignProjectClient(db, activatedClientDoc!.userId!, "oakridge-villa-plot-7-2", null),
+    ).rejects.toThrow(/Builder access required/i);
   });
 
   it("persists project coordinates, enforces builder-only location edits, syncs auctions, and manages site visits privately", async () => {

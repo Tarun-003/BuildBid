@@ -78,14 +78,18 @@ export default {
       if (request.method === "GET" && url.pathname === "/api/payments/receipt") {
         const paymentId = url.searchParams.get("id")?.trim() || "";
         const download = url.searchParams.get("view") !== "1";
-        const [{ getMongoDb }, { getAuthUserFromRequest }, { renderAuthorizedReceiptResponse }] =
-          await Promise.all([
-            import("./lib/mongo.server"),
-            import("./lib/auth.server"),
-            import("./lib/payments.server"),
-          ]);
+        const [
+          { getMongoDb },
+          { getAuthUserFromRequest, parseAuthRoleHint },
+          { renderAuthorizedReceiptResponse },
+        ] = await Promise.all([
+          import("./lib/mongo.server"),
+          import("./lib/auth.server"),
+          import("./lib/payments.server"),
+        ]);
         const db = await getMongoDb();
-        const session = getAuthUserFromRequest(request);
+        const portalHint = parseAuthRoleHint(url.searchParams.get("portal"));
+        const session = getAuthUserFromRequest(request, portalHint);
         return await renderAuthorizedReceiptResponse(db, session, paymentId, download);
       }
 

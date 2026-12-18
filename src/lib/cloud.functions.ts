@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireMongoAuth } from "./auth-middleware";
+import { attachTabSessionHeader, requireMongoAuth } from "./auth-middleware";
 import type { Project } from "@/lib/construction";
 import type { AuctionMode } from "@/lib/auction";
 import type { ClientType } from "@/lib/clients";
@@ -18,7 +18,7 @@ import type {
   UpsertPropertyInput,
 } from "./cloud.server";
 import type { UserKycDocType } from "./marketplace";
-import type { AuthRole } from "./auth.server";
+import type { AuthRole } from "./tab-session";
 export type {
   Bootstrap,
   CreateProjectInput,
@@ -43,10 +43,12 @@ export const geocodePublicAddressFn = createServerFn({ method: "POST" })
     return geocodeAddressServer(data.address);
   });
 
-export const getAuthStatusFn = createServerFn({ method: "GET" }).handler(async () => {
-  const { getAuthStatus } = await import("./cloud.server");
-  return getAuthStatus();
-});
+export const getAuthStatusFn = createServerFn({ method: "GET" })
+  .middleware([attachTabSessionHeader])
+  .handler(async () => {
+    const { getAuthStatus } = await import("./cloud.server");
+    return getAuthStatus();
+  });
 
 export const signInFn = createServerFn({ method: "POST" })
   .inputValidator(
@@ -61,10 +63,13 @@ export const signInFn = createServerFn({ method: "POST" })
     });
   });
 
-export const signOutFn = createServerFn({ method: "POST" }).handler(async () => {
-  const { signOutUser } = await import("./cloud.server");
-  return signOutUser();
-});
+export const signOutFn = createServerFn({ method: "POST" })
+  .middleware([attachTabSessionHeader])
+  .inputValidator((data?: { role?: AuthRole }) => data ?? {})
+  .handler(async ({ data }) => {
+    const { signOutUser } = await import("./cloud.server");
+    return signOutUser(data.role ?? null);
+  });
 
 export const getBootstrapFn = createServerFn({ method: "GET" })
   .middleware([requireMongoAuth])
@@ -109,6 +114,14 @@ export const createProjectFn = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { createProject } = await import("./cloud.server");
     return createProject(context.db, context.userId, data);
+  });
+
+export const assignProjectClientFn = createServerFn({ method: "POST" })
+  .middleware([requireMongoAuth])
+  .inputValidator((data: { projectId: string; clientId: string | null }) => data)
+  .handler(async ({ data, context }) => {
+    const { assignProjectClient } = await import("./cloud.server");
+    return assignProjectClient(context.db, context.userId, data.projectId, data.clientId);
   });
 
 export const syncProjectFn = createServerFn({ method: "POST" })

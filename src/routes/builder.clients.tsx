@@ -42,6 +42,12 @@ export const Route = createFileRoute("/builder/clients")({
   component: ClientsPage,
 });
 
+function buildActivationLink(clientId: string, activationCode: string): string {
+  const path = `/activate?clientId=${encodeURIComponent(clientId)}&code=${encodeURIComponent(activationCode)}`;
+  if (typeof window === "undefined") return path;
+  return `${window.location.origin}${path}`;
+}
+
 function CopyButton({ value, label }: { value: string; label: string }) {
   const { dict } = useI18n();
   const [done, setDone] = useState(false);
@@ -197,6 +203,10 @@ function ClientsPage() {
                           <CopyButton
                             value={c.activationCode}
                             label={`${dict.common.copy} ${c.name}`}
+                          />
+                          <CopyButton
+                            value={buildActivationLink(c.clientId, c.activationCode)}
+                            label={`Copy activation link for ${c.name}`}
                           />
                         </span>
                       )}

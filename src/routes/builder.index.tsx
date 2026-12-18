@@ -14,10 +14,10 @@ export const Route = createFileRoute("/builder/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Overview,
+  component: BuilderOverview,
 });
 
-function Overview() {
+export function BuilderOverview() {
   const { clients, siteVisits, builderProperties, inquiries, marketplaceUsers } = useStore();
   const { dict } = useI18n();
   const pendingVisits = siteVisits.filter((v) => v.status === "Pending").length;

@@ -22,10 +22,10 @@ export const Route = createFileRoute("/client/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: ClientHome,
+  component: ClientDashboardView,
 });
 
-function ClientHome() {
+export function ClientDashboardView() {
   const { session, clients, projects, invoices, payments } = useStore();
   const { dict, tf, translateEnum, formatDate } = useI18n();
   const [visitOpen, setVisitOpen] = useState(false);

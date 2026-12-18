@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LogOut } from "lucide-react";
 import { LanguageSelector } from "@/components/app/LanguageSelector";
 import { Logo } from "@/components/app/Logo";
-import { NotSignedIn } from "@/components/app/NotSignedIn";
+import { NotSignedIn, PortalLoading } from "@/components/app/NotSignedIn";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useI18n } from "@/lib/i18n";
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/client")({
 });
 
 function ClientPortal() {
-  const { session, clients, signOut } = useStore();
+  const { session, clients, signOut, isLoading } = useStore();
   const { dict, language } = useI18n();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -32,7 +32,7 @@ function ClientPortal() {
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
 
   const clientNav = [
-    { to: "/client", label: dict.nav.dashboard, exact: true },
+    { to: "/client/dashboard", label: dict.nav.dashboard, exact: true },
     { to: "/client/project", label: dict.nav.myConstructionProject, exact: false },
     { to: "/client/payments", label: dict.nav.paymentsInvoices, exact: false },
     { to: "/client/auctions", label: dict.nav.homesOpenForBidding, exact: false },
@@ -67,6 +67,7 @@ function ClientPortal() {
     };
   }, [pathname, updateIndicator, me, language]);
 
+  if (isLoading && !me) return <PortalLoading role="Client" />;
   if (!me) return <NotSignedIn role="Client" />;
 
   const handleSignOut = async () => {
