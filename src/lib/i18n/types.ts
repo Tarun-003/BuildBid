@@ -77,6 +77,8 @@ export interface TranslationDict {
     activateClientId: string;
     openWorkspace: string;
     builderClient: string;
+    trySampleDemo: string;
+    sampleDemo: string;
     // Builder sidebar
     overview: string;
     clientsAccess: string;
@@ -244,6 +246,65 @@ export interface TranslationDict {
     builderClientSignIn: string;
     registerBuilder: string;
     activateClientId: string;
+  };
+  demo: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    backToHome: string;
+    launchBtn: string;
+    launching: string;
+    signInAsBuilder: string;
+    signInAsBuildClient: string;
+    signInAsBidderClient: string;
+    signInAsUser: string;
+    fillPendingClient: string;
+    sampleDemoTitle: string;
+    sampleDemoClientTitle: string;
+    exploreAllDemos: string;
+    emailLabel: string;
+    passwordLabel: string;
+    idLabel: string;
+    copyCredentials: string;
+    copiedCredentials: string;
+    tabTipTitle: string;
+    tabTipBody: string;
+    publicToursHeading: string;
+    publicToursSubheading: string;
+    tourMarketplaceTitle: string;
+    tourMarketplaceDesc: string;
+    tourPassportTitle: string;
+    tourPassportDesc: string;
+    tourAuctionsTitle: string;
+    tourAuctionsDesc: string;
+    tourActivateTitle: string;
+    tourActivateDesc: string;
+    personas: {
+      builder: {
+        badge: string;
+        title: string;
+        description: string;
+        highlights: [string, string, string];
+      };
+      clientBuild: {
+        badge: string;
+        title: string;
+        description: string;
+        highlights: [string, string, string];
+      };
+      clientBidder: {
+        badge: string;
+        title: string;
+        description: string;
+        highlights: [string, string, string];
+      };
+      user: {
+        badge: string;
+        title: string;
+        description: string;
+        highlights: [string, string, string];
+      };
+    };
   };
   marketplace: {
     eyebrow: string;

@@ -4,6 +4,7 @@ import { Building2, UserRound } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { AUTH_SUBMIT_CLASS, AuthError, AuthField, AuthShell } from "@/components/auth/AuthShell";
+import { SampleDemoBox } from "@/components/auth/SampleDemoBox";
 import { useI18n } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
 
@@ -158,6 +159,8 @@ function SignInPage() {
           </Button>
         </div>
       </form>
+
+      <SampleDemoBox mode={role} />
     </AuthShell>
   );
 }

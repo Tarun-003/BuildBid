@@ -2,6 +2,7 @@ import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { UserRound } from "lucide-react";
 import { AUTH_SUBMIT_CLASS, AuthError, AuthField, AuthShell } from "@/components/auth/AuthShell";
+import { SampleDemoBox } from "@/components/auth/SampleDemoBox";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
@@ -102,6 +103,8 @@ function UserLoginPage() {
           {busy ? dict.auth.signingIn : dict.auth.signInToUserPortal}
         </Button>
       </form>
+
+      <SampleDemoBox mode="user" />
     </AuthShell>
   );
 }

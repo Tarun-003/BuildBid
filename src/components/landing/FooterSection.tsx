@@ -84,6 +84,12 @@ export function FooterSection() {
             <Link to="/activate" className="transition-colors hover:text-foreground">
               {dict.footer.activateClientId}
             </Link>
+            <Link
+              to="/demo"
+              className="font-semibold text-champagne-ink transition-colors hover:underline"
+            >
+              {dict.nav.sampleDemo}
+            </Link>
             <div className="flex items-center gap-2">
               <LanguageSelector side="top" />
               <ThemeToggle />

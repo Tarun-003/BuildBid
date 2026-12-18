@@ -1,10 +1,12 @@
 import { Link, createFileRoute, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState, type FormEvent } from "react";
+import { FlaskConical } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { AUTH_SUBMIT_CLASS, AuthError, AuthField, AuthShell } from "@/components/auth/AuthShell";
 import { activateClientFn } from "@/lib/cloud.functions";
+import { SAMPLE_PENDING_CLIENT } from "@/lib/demo";
 import { useI18n } from "@/lib/i18n";
 
 function parseActivateParams(searchStr: string): { clientId: string; code: string } {
@@ -156,6 +158,29 @@ function ActivatePage() {
           {busy ? dict.auth.activating : dict.auth.activateAccountBtn}
         </Button>
       </form>
+
+      <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-champagne/30 bg-champagne/8 px-3.5 py-2.5">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-foreground">{SAMPLE_PENDING_CLIENT.name}</p>
+          <p className="truncate font-mono text-[11px] text-muted-foreground">
+            {SAMPLE_PENDING_CLIENT.clientId} · {SAMPLE_PENDING_CLIENT.activationCode}
+          </p>
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            setClientIdValue(SAMPLE_PENDING_CLIENT.clientId);
+            setCodeValue(SAMPLE_PENDING_CLIENT.activationCode);
+            setErr("");
+          }}
+          className="h-8 shrink-0 gap-1.5 text-xs"
+        >
+          <FlaskConical className="size-3.5 text-champagne-ink" />
+          {dict.demo.fillPendingClient}
+        </Button>
+      </div>
     </AuthShell>
   );
 }

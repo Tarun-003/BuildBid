@@ -69,6 +69,8 @@ export const en: TranslationDict = {
     activateClientId: "Activate Client ID",
     openWorkspace: "Open Workspace",
     builderClient: "Builder / Client",
+    trySampleDemo: "Try Sample Demo",
+    sampleDemo: "Sample Demo",
     overview: "Overview",
     clientsAccess: "Clients & Access",
     projects: "Projects",
@@ -315,6 +317,88 @@ export const en: TranslationDict = {
     builderClientSignIn: "Builder / Client Sign In",
     registerBuilder: "Register Builder",
     activateClientId: "Activate Client ID",
+  },
+  demo: {
+    eyebrow: "Interactive Sample Demo",
+    heading: "Explore BuildBid with live seeded workspaces",
+    subheading:
+      "Launch any role in one click with pre-loaded luxury projects, Construction Passports, live & sealed auctions, invoices, and site logs. Each browser tab keeps its own session.",
+    backToHome: "Back to home",
+    launchBtn: "Launch demo",
+    launching: "Signing in…",
+    signInAsBuilder: "Sign in as Demo Builder",
+    signInAsBuildClient: "Demo Build Client",
+    signInAsBidderClient: "Demo Auction Bidder",
+    signInAsUser: "Sign in as Demo User",
+    fillPendingClient: "Fill sample pending client",
+    sampleDemoTitle: "Sample Demo Account",
+    sampleDemoClientTitle: "Sample Demo Clients",
+    exploreAllDemos: "Open full Sample Demo hub",
+    emailLabel: "Email",
+    passwordLabel: "Password",
+    idLabel: "ID",
+    copyCredentials: "Copy credentials",
+    copiedCredentials: "Demo credentials copied",
+    tabTipTitle: "Side-by-side multi-role testing",
+    tabTipBody:
+      "Browser tabs isolate Builder, Client, and User sessions independently—open another tab to test live bids, approvals, and payments across roles in real time.",
+    publicToursHeading: "Explore public & onboarding flows",
+    publicToursSubheading:
+      "Inspect verified properties, live auctions, and client activation without setup.",
+    tourMarketplaceTitle: "Verified Properties Catalog",
+    tourMarketplaceDesc: "Filter completed builds, walkthrough videos, and Google Maps pins.",
+    tourPassportTitle: "Construction Passport",
+    tourPassportDesc: "Inspect Horizon Heights structural specs, concrete grade & RERA records.",
+    tourAuctionsTitle: "Live & Upcoming Auctions",
+    tourAuctionsDesc: "Watch real-time bidding, reserve status, and anti-snipe countdowns.",
+    tourActivateTitle: "Client ID Activation",
+    tourActivateDesc: "Test onboarding with pending Client ID CLT-2026-8492 (code 482913).",
+    personas: {
+      builder: {
+        badge: "Builder Workspace",
+        title: "Luxury Builder Console",
+        description:
+          "Manage 3 luxury projects, 5 registered clients, marketplace listings, site visits, live & sealed auctions, and milestone payment invoices.",
+        highlights: [
+          "3 seeded projects & Construction Passports",
+          "Live Open & Upcoming Sealed auctions",
+          "Client approvals, site visits & payments",
+        ],
+      },
+      clientBuild: {
+        badge: "Custom Build Client",
+        title: "Greenview Residence Build",
+        description:
+          "Track Priya Nair's 7-phase custom home build, inspect daily site logs, select finish upgrades, e-sign change orders, and pay milestone invoices.",
+        highlights: [
+          "7-phase timeline with live handover date",
+          "Finish selections & e-signed change orders",
+          "Milestone invoices & payment proof upload",
+        ],
+      },
+      clientBidder: {
+        badge: "Auction Bidder Client",
+        title: "EMD-Verified Auction Floor",
+        description:
+          "Bid as Rohan Kapoor on Construction Passport-verified villas with live open bidding, proxy auto-bid ceilings, and anti-snipe countdown extensions.",
+        highlights: [
+          "EMD verified & ready for live bidding",
+          "Proxy auto-bid & sealed tender support",
+          "Instant 2% booking token invoice flow",
+        ],
+      },
+      user: {
+        badge: "User Portal",
+        title: "Homebuyer & Auction User",
+        description:
+          "Explore as Aarav Sharma with KYC & EMD verification approved—save favourite homes, message builders, and compete in live property auctions.",
+        highlights: [
+          "KYC & EMD verified for instant bidding",
+          "Saved favourites & builder inquiry thread",
+          "Public marketplace & auction watchlist",
+        ],
+      },
+    },
   },
   marketplace: {
     eyebrow: "BuildBid User Portal · Marketplace",

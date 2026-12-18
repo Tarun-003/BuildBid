@@ -188,6 +188,12 @@ export function LandingNav() {
                   {dict.nav.activateClientId}
                 </Link>
               </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link to="/demo" className="cursor-pointer font-medium text-champagne-ink">
+                  {dict.nav.trySampleDemo}
+                </Link>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -260,6 +266,16 @@ export function LandingNav() {
               >
                 <Link to="/properties" onClick={() => setMobileOpen(false)}>
                   {dict.nav.browseProperties}
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="col-span-2 border-[#C6A875]/40 bg-[#C6A875]/15 text-[#F4F0E8] hover:bg-[#C6A875]/25 hover:text-[#F4F0E8]"
+                asChild
+              >
+                <Link to="/demo" onClick={() => setMobileOpen(false)}>
+                  {dict.nav.trySampleDemo}
                 </Link>
               </Button>
               {session ? (

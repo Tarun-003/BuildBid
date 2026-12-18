@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ActivateRouteImport } from './routes/activate'
 import { Route as BuilderRouteImport } from './routes/builder'
 import { Route as ClientRouteImport } from './routes/client'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -59,6 +60,11 @@ const BuilderRoute = BuilderRouteImport.update({
 const ClientRoute = ClientRouteImport.update({
   id: '/client',
   path: '/client',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -204,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/activate': typeof ActivateRoute
   '/builder': typeof BuilderRouteWithChildren
   '/client': typeof ClientRouteWithChildren
+  '/demo': typeof DemoRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/activate': typeof ActivateRoute
+  '/demo': typeof DemoRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
@@ -269,6 +277,7 @@ export interface FileRoutesById {
   '/activate': typeof ActivateRoute
   '/builder': typeof BuilderRouteWithChildren
   '/client': typeof ClientRouteWithChildren
+  '/demo': typeof DemoRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
@@ -304,6 +313,7 @@ export interface FileRouteTypes {
     | '/activate'
     | '/builder'
     | '/client'
+    | '/demo'
     | '/forgot-password'
     | '/login'
     | '/register'
@@ -335,6 +345,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/activate'
+    | '/demo'
     | '/forgot-password'
     | '/login'
     | '/register'
@@ -368,6 +379,7 @@ export interface FileRouteTypes {
     | '/activate'
     | '/builder'
     | '/client'
+    | '/demo'
     | '/forgot-password'
     | '/login'
     | '/register'
@@ -402,6 +414,7 @@ export interface RootRouteChildren {
   ActivateRoute: typeof ActivateRoute
   BuilderRoute: typeof BuilderRouteWithChildren
   ClientRoute: typeof ClientRouteWithChildren
+  DemoRoute: typeof DemoRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
@@ -443,6 +456,13 @@ declare module '@tanstack/react-router' {
       path: '/client'
       fullPath: '/client'
       preLoaderRoute: typeof ClientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -692,6 +712,7 @@ const rootRouteChildren: RootRouteChildren = {
   ActivateRoute: ActivateRoute,
   BuilderRoute: BuilderRouteWithChildren,
   ClientRoute: ClientRouteWithChildren,
+  DemoRoute: DemoRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,

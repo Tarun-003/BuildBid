@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, ChevronDown, Compass } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronDown, Compass, FlaskConical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 
@@ -131,6 +131,17 @@ export function HeroSection() {
               <Link to="/user/login">
                 <Compass className="size-4 text-[#C6A875]" />
                 {dict.hero.userPortalSignIn}
+              </Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="ghost"
+              asChild
+              className="border border-[#C6A875]/45 bg-[#C6A875]/12 text-[#F4F0E8] backdrop-blur-md hover:border-[#C6A875] hover:bg-[#C6A875]/22 hover:text-[#F4F0E8]"
+            >
+              <Link to="/demo">
+                <FlaskConical className="size-4 text-[#C6A875]" />
+                {dict.nav.trySampleDemo}
               </Link>
             </Button>
           </div>
